@@ -292,10 +292,12 @@ def card_html(prod, depth, indent="            "):
     if with_details:
         actions.append(f'<a class="btn btn-secondary" href="{product_href(prod, depth)}" aria-label="View details for {name}">View details</a>')
     i = indent
+    new_flag = '<span class="flag">New</span>' if prod["slug"] in NEW_SLUGS else ""
     return (
         f'{i}<article class="card card--{GROUP_CLASS[prod["group"]]}"{pending}>\n'
-        f'{i}  {media_html(prod, depth)}\n'
+        f'{i}  <div class="media">{image_html(prod, depth)}</div>\n'
         f'{i}  <div class="card-body">\n'
+        f'{i}    <div class="card-meta"><span class="tag">{GROUP_ICON[prod["group"]]}{TAGS[prod["group"]]}</span>{new_flag}</div>\n'
         f'{i}    <h4>{title}</h4>\n'
         f'{i}    <p>{e(prod["card"])}</p>\n'
         f'{i}    <div class="card-actions">{"".join(actions)}</div>\n'
