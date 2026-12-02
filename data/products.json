@@ -1,9 +1,21 @@
 {
   "_note": "No prices in this file. Prices stay off the website until the owner confirms them on Etsy. etsy is null where the listing link is Pending.",
   "groups": [
-    {"id": "html-planners", "name": "HTML Planners", "blurb": "Apps that open in your browser"},
-    {"id": "pdf-planners", "name": "PDF Planners", "blurb": "Budget planners to view or print"},
-    {"id": "coloring-books", "name": "Coloring Books", "blurb": "Printable coloring packs"}
+    {
+      "id": "html-planners",
+      "name": "HTML Planners",
+      "blurb": "Apps that open in your browser"
+    },
+    {
+      "id": "pdf-planners",
+      "name": "PDF Planners",
+      "blurb": "Budget planners to view or print"
+    },
+    {
+      "id": "coloring-books",
+      "name": "Coloring Books",
+      "blurb": "Printable coloring packs"
+    }
   ],
   "products": [
     {
@@ -13,13 +25,92 @@
       "format": "HTML app",
       "keyword": "daily planner",
       "etsy": "https://www.etsy.com/listing/4628068321/daily-planner-offline-html-app-with",
-      "cover": {"title": "Daily Planner", "color": "maroon", "motif": "lines"},
+      "cover": {
+        "title": "Daily Planner",
+        "color": "maroon",
+        "motif": "lines"
+      },
       "card": "An offline HTML app for planning your day.",
       "answer": "Daily Planner HTML is a daily planner that runs as an offline HTML app. It comes from the Ruvoria Etsy shop.",
       "about": "Open the app in a web browser and use it to plan your day. It is an offline HTML app, so it works as a single planner app rather than a printed page.",
-      "glance": [["Format", "Offline HTML app"], ["Group", "HTML Planners"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "Offline HTML app"
+        ],
+        [
+          "Group",
+          "HTML Planners"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Daily Planner HTML App | Ruvoria",
-      "seo_desc": "Daily planner HTML app from the Ruvoria Etsy shop. An offline HTML app for planning your day. See the details here, then buy on Etsy."
+      "seo_desc": "Daily planner HTML app from the Ruvoria Etsy shop. An offline HTML app for planning your day. See the details here, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Daily Planner HTML mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Daily Planner HTML mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "weekly-meal-planner-html",
@@ -28,13 +119,92 @@
       "format": "HTML app",
       "keyword": "weekly meal planner",
       "etsy": "https://www.etsy.com/listing/4626920796/weekly-meal-planner-html-app-instant",
-      "cover": {"title": "Weekly Meal Planner", "color": "pink", "motif": "lines"},
+      "cover": {
+        "title": "Weekly Meal Planner",
+        "color": "pink",
+        "motif": "lines"
+      },
       "card": "A weekly meal planner that runs as an HTML app.",
       "answer": "Weekly Meal Planner HTML is a weekly meal planner that runs as an HTML app. It comes from the Ruvoria Etsy shop.",
       "about": "Plan your meals for the week in an app that opens in a web browser. Like the other HTML planners from Ruvoria, it is an app and not a printed document.",
-      "glance": [["Format", "HTML app"], ["Group", "HTML Planners"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "HTML app"
+        ],
+        [
+          "Group",
+          "HTML Planners"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Weekly Meal Planner HTML App | Ruvoria",
-      "seo_desc": "Weekly meal planner HTML app from the Ruvoria Etsy shop. Plan your meals for the week in your browser. See the details here, then buy on Etsy."
+      "seo_desc": "Weekly meal planner HTML app from the Ruvoria Etsy shop. Plan your meals for the week in your browser. See the details here, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Weekly Meal Planner HTML mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Weekly Meal Planner HTML mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1000,
+            "h": 750,
+            "alt": "Weekly Meal Planner HTML mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "biweekly-budget-planner-html",
@@ -43,13 +213,96 @@
       "format": "HTML app",
       "keyword": "biweekly budget planner",
       "etsy": "https://www.etsy.com/listing/4618662630/biweekly-budget-planner-interactive-html",
-      "cover": {"title": "Biweekly Budget", "color": "maroon", "motif": "cols"},
+      "cover": {
+        "title": "Biweekly Budget",
+        "color": "maroon",
+        "motif": "cols"
+      },
       "card": "An interactive HTML budget planner for a biweekly budget.",
       "answer": "Biweekly Budget Planner HTML is an interactive biweekly budget planner that runs as an HTML app. It comes from the Ruvoria Etsy shop.",
       "about": "Work through a biweekly budget in an interactive app that opens in a web browser. Ruvoria also sells the biweekly budget planner as a PDF, so you can pick the format you prefer.",
-      "glance": [["Format", "Interactive HTML app"], ["Group", "HTML Planners"], ["Also available as", "PDF (see the Biweekly Budget Planner PDF)"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "Interactive HTML app"
+        ],
+        [
+          "Group",
+          "HTML Planners"
+        ],
+        [
+          "Also available as",
+          "PDF (see the Biweekly Budget Planner PDF)"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Biweekly Budget Planner HTML App | Ruvoria",
-      "seo_desc": "Biweekly budget planner as an interactive HTML app from the Ruvoria Etsy shop. Work through a biweekly budget in your browser, then buy on Etsy."
+      "seo_desc": "Biweekly budget planner as an interactive HTML app from the Ruvoria Etsy shop. Work through a biweekly budget in your browser, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Biweekly Budget Planner HTML mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner HTML mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "fresh-start-habit-tracker",
@@ -58,13 +311,92 @@
       "format": "HTML app",
       "keyword": "habit tracker",
       "etsy": null,
-      "cover": {"title": "Fresh Start Habit Tracker", "color": "pink", "motif": "lines"},
+      "cover": {
+        "title": "Fresh Start Habit Tracker",
+        "color": "pink",
+        "motif": "lines"
+      },
       "card": "A habit and goal tracker for a fresh start.",
       "answer": "Fresh Start Habit Tracker is a habit tracker and goal tracker from the Ruvoria Etsy shop. It sits in the HTML Planners group.",
       "about": "Track your habits and goals in one place. It is part of the HTML Planners group, so it opens in a web browser like the other Ruvoria planner apps.",
-      "glance": [["Format", "HTML app"], ["Group", "HTML Planners"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "HTML app"
+        ],
+        [
+          "Group",
+          "HTML Planners"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Habit Tracker: Fresh Start Habit Tracker | Ruvoria",
-      "seo_desc": "Habit tracker and goal tracker from the Ruvoria Etsy shop. The Fresh Start Habit Tracker is an HTML app. See the details here, then visit Etsy."
+      "seo_desc": "Habit tracker and goal tracker from the Ruvoria Etsy shop. The Fresh Start Habit Tracker is an HTML app. See the details here, then visit Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Fresh Start Habit Tracker mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Fresh Start Habit Tracker mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "debt-payoff-tracker",
@@ -73,13 +405,92 @@
       "format": "HTML app",
       "keyword": "debt payoff tracker",
       "etsy": "https://www.etsy.com/listing/4630086376/debt-payoff-tracker-snowball-avalanche",
-      "cover": {"title": "Debt Payoff Tracker", "color": "maroon", "motif": "cols"},
+      "cover": {
+        "title": "Debt Payoff Tracker",
+        "color": "maroon",
+        "motif": "cols"
+      },
       "card": "Track your debt payoff with the snowball or avalanche method.",
       "answer": "Debt Payoff Tracker is a debt payoff tracker for the snowball method or the avalanche method. It comes from the Ruvoria Etsy shop.",
       "about": "Use it to track how your debt gets paid off, with either the snowball method or the avalanche method. It sits in the HTML Planners group, next to the other Ruvoria planner apps.",
-      "glance": [["Methods", "Snowball or avalanche"], ["Group", "HTML Planners"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Methods",
+          "Snowball or avalanche"
+        ],
+        [
+          "Group",
+          "HTML Planners"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Debt Payoff Tracker | Snowball or Avalanche | Ruvoria",
-      "seo_desc": "Debt payoff tracker for the snowball method or the avalanche method, from the Ruvoria Etsy shop. See the details here, then buy on Etsy."
+      "seo_desc": "Debt payoff tracker for the snowball method or the avalanche method, from the Ruvoria Etsy shop. See the details here, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Debt Payoff Tracker mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Debt Payoff Tracker mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "biweekly-budget-planner-pdf",
@@ -88,13 +499,96 @@
       "format": "PDF",
       "keyword": "biweekly budget planner",
       "etsy": "https://www.etsy.com/listing/4616336045/biweekly-budget-planner-paycheck-budget",
-      "cover": {"title": "Biweekly Budget", "color": "pink", "motif": "cols"},
+      "cover": {
+        "title": "Biweekly Budget",
+        "color": "pink",
+        "motif": "cols"
+      },
       "card": "A paycheck budget planner as a PDF.",
       "answer": "Biweekly Budget Planner PDF is a paycheck budget planner in PDF format. It comes from the Ruvoria Etsy shop.",
       "about": "A PDF is a document you view or print. This one is a paycheck budget planner. Ruvoria also has a 1-page version of the biweekly planner, and an HTML app version.",
-      "glance": [["Format", "PDF"], ["Group", "PDF Planners"], ["Type", "Paycheck budget"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "PDF"
+        ],
+        [
+          "Group",
+          "PDF Planners"
+        ],
+        [
+          "Type",
+          "Paycheck budget"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Biweekly Budget Planner PDF | Ruvoria",
-      "seo_desc": "Biweekly budget planner as a PDF from the Ruvoria Etsy shop. A paycheck budget planner to view or print. See the details here, then buy on Etsy."
+      "seo_desc": "Biweekly budget planner as a PDF from the Ruvoria Etsy shop. A paycheck budget planner to view or print. See the details here, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Biweekly Budget Planner PDF mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner PDF mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "biweekly-budget-planner-1-page-pdf",
@@ -103,13 +597,96 @@
       "format": "PDF",
       "keyword": "biweekly budget planner",
       "etsy": null,
-      "cover": {"title": "One Page Budget", "color": "maroon", "motif": "cols"},
+      "cover": {
+        "title": "One Page Budget",
+        "color": "maroon",
+        "motif": "cols"
+      },
       "card": "The biweekly budget planner on a single page, as a PDF.",
       "answer": "Biweekly Budget Planner 1-page PDF is the biweekly budget planner on a single page, in PDF format. It comes from the Ruvoria Etsy shop.",
       "about": "The whole biweekly budget planner fits on one page. A PDF is a document you view or print.",
-      "glance": [["Format", "PDF"], ["Pages", "1"], ["Group", "PDF Planners"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "PDF"
+        ],
+        [
+          "Pages",
+          "1"
+        ],
+        [
+          "Group",
+          "PDF Planners"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Biweekly Budget Planner 1-Page PDF | Ruvoria",
-      "seo_desc": "Biweekly budget planner on a single page, as a PDF, from the Ruvoria Etsy shop. See the details here, then visit the Etsy shop."
+      "seo_desc": "Biweekly budget planner on a single page, as a PDF, from the Ruvoria Etsy shop. See the details here, then visit the Etsy shop.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Biweekly Budget Planner 1-page PDF mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Biweekly Budget Planner 1-page PDF mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "monthly-budget-planner-pdf",
@@ -118,13 +695,96 @@
       "format": "PDF",
       "keyword": "monthly budget planner",
       "etsy": null,
-      "cover": {"title": "Monthly Budget", "color": "pink", "motif": "cols"},
+      "cover": {
+        "title": "Monthly Budget",
+        "color": "pink",
+        "motif": "cols"
+      },
       "card": "A monthly budget planner as a PDF.",
       "answer": "Monthly Budget Planner PDF is a monthly budget planner in PDF format. It comes from the Ruvoria Etsy shop.",
       "about": "Plan your budget one month at a time. A PDF is a document you view or print.",
-      "glance": [["Format", "PDF"], ["Period", "Monthly"], ["Group", "PDF Planners"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Format",
+          "PDF"
+        ],
+        [
+          "Period",
+          "Monthly"
+        ],
+        [
+          "Group",
+          "PDF Planners"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Monthly Budget Planner PDF | Ruvoria",
-      "seo_desc": "Monthly budget planner as a PDF from the Ruvoria Etsy shop. Plan your budget one month at a time. See the details here, then visit Etsy."
+      "seo_desc": "Monthly budget planner as a PDF from the Ruvoria Etsy shop. Plan your budget one month at a time. See the details here, then visit Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Monthly Budget Planner PDF mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Monthly Budget Planner PDF mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "dinosaur-coloring-activity-pack-40",
@@ -133,13 +793,93 @@
       "format": "Printable coloring pack",
       "keyword": "dinosaur coloring",
       "etsy": "https://www.etsy.com/listing/4622979800/dinosaur-coloring-activity-pack-kids",
-      "cover": {"title": "Dinosaur Activity Pack", "color": "maroon", "motif": "doodle"},
+      "cover": {
+        "title": "Dinosaur Activity Pack",
+        "color": "maroon",
+        "motif": "doodle"
+      },
       "card": "A 40 page dinosaur coloring and activity pack for kids.",
       "answer": "Dinosaur Coloring Activity Pack is a 40 page dinosaur coloring and activity pack for kids. It comes from the Ruvoria Etsy shop.",
       "about": "A dinosaur coloring pack with activities, made for kids. It has 40 pages. Ruvoria also sells a pack of 50 dinosaur coloring pages.",
-      "glance": [["Pages", "40"], ["Theme", "Dinosaurs"], ["Made for", "Kids"], ["Group", "Coloring Books"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Pages",
+          "40"
+        ],
+        [
+          "Theme",
+          "Dinosaurs"
+        ],
+        [
+          "Made for",
+          "Kids"
+        ],
+        [
+          "Group",
+          "Coloring Books"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Dinosaur Coloring Activity Pack, 40 Pages | Ruvoria",
-      "seo_desc": "Dinosaur coloring activity pack for kids, 40 pages, from the Ruvoria Etsy shop. Coloring and activity pages in one pack. Buy it on Etsy."
+      "seo_desc": "Dinosaur coloring activity pack for kids, 40 pages, from the Ruvoria Etsy shop. Coloring and activity pages in one pack. Buy it on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Dinosaur Coloring Activity Pack 40 pages mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 1 of 7"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 2 of 7"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 3 of 7"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 4 of 7"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 5 of 7"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 6 of 7"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Activity Pack 40 pages mockup 7 of 7"
+          }
+        ]
+      }
     },
     {
       "slug": "dinosaur-coloring-pages-50",
@@ -148,13 +888,100 @@
       "format": "Printable coloring pages",
       "keyword": "dinosaur coloring",
       "etsy": "https://www.etsy.com/listing/4618386234/dinosaur-coloring-pages-50-printable",
-      "cover": {"title": "Dinosaur Pages", "color": "pink", "motif": "doodle"},
+      "cover": {
+        "title": "Dinosaur Pages",
+        "color": "pink",
+        "motif": "doodle"
+      },
       "card": "50 printable dinosaur coloring pages.",
       "answer": "Dinosaur Coloring Pages 50 is a set of 50 printable dinosaur coloring pages. It comes from the Ruvoria Etsy shop.",
       "about": "Fifty dinosaur coloring pages that you print at home. Ruvoria also sells a 40 page dinosaur activity pack for kids.",
-      "glance": [["Pages", "50"], ["Theme", "Dinosaurs"], ["Format", "Printable"], ["Group", "Coloring Books"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Pages",
+          "50"
+        ],
+        [
+          "Theme",
+          "Dinosaurs"
+        ],
+        [
+          "Format",
+          "Printable"
+        ],
+        [
+          "Group",
+          "Coloring Books"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Dinosaur Coloring Pages, 50 Printable | Ruvoria",
-      "seo_desc": "Dinosaur coloring pages, 50 printable pages to print at home, from the Ruvoria Etsy shop. See the details here, then buy on Etsy to get started."
+      "seo_desc": "Dinosaur coloring pages, 50 printable pages to print at home, from the Ruvoria Etsy shop. See the details here, then buy on Etsy to get started.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Dinosaur Coloring Pages 50 mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Dinosaur Coloring Pages 50 mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "new-year-2027-coloring-activity-pack-40",
@@ -163,13 +990,89 @@
       "format": "Printable coloring pack",
       "keyword": "coloring pages",
       "etsy": "https://www.etsy.com/listing/4622967042/2027-new-year-coloring-activity-pack",
-      "cover": {"title": "New Year 2027", "color": "maroon", "motif": "doodle"},
+      "cover": {
+        "title": "New Year 2027",
+        "color": "maroon",
+        "motif": "doodle"
+      },
       "card": "A 40 page coloring and activity pack for the 2027 new year.",
       "answer": "2027 New Year Coloring Activity Pack is a 40 page pack of coloring pages and activities for the 2027 new year. It comes from the Ruvoria Etsy shop.",
       "about": "A coloring and activity pack for the 2027 new year. It has 40 pages.",
-      "glance": [["Pages", "40"], ["Theme", "2027 new year"], ["Group", "Coloring Books"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Pages",
+          "40"
+        ],
+        [
+          "Theme",
+          "2027 new year"
+        ],
+        [
+          "Group",
+          "Coloring Books"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Coloring Pages: 2027 New Year Activity Pack | Ruvoria",
-      "seo_desc": "Coloring pages and activities for the 2027 new year, a 40 page pack from the Ruvoria Etsy shop. See the details here, then buy on Etsy."
+      "seo_desc": "Coloring pages and activities for the 2027 new year, a 40 page pack from the Ruvoria Etsy shop. See the details here, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "2027 New Year Coloring Activity Pack 40 pages mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 1 of 7"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 2 of 7"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 3 of 7"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 4 of 7"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 5 of 7"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 6 of 7"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "2027 New Year Coloring Activity Pack 40 pages mockup 7 of 7"
+          }
+        ]
+      }
     },
     {
       "slug": "cute-cats-coloring-pages-50",
@@ -178,13 +1081,96 @@
       "format": "Printable coloring pages",
       "keyword": "coloring pages",
       "etsy": null,
-      "cover": {"title": "Cute Cats", "color": "pink", "motif": "doodle"},
+      "cover": {
+        "title": "Cute Cats",
+        "color": "pink",
+        "motif": "doodle"
+      },
       "card": "50 cute cat coloring pages.",
       "answer": "Cute Cats Coloring Pages 50 is a set of 50 cute cat coloring pages. It comes from the Ruvoria Etsy shop.",
       "about": "Fifty cute cat coloring pages for coloring in.",
-      "glance": [["Pages", "50"], ["Theme", "Cute cats"], ["Group", "Coloring Books"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Pages",
+          "50"
+        ],
+        [
+          "Theme",
+          "Cute cats"
+        ],
+        [
+          "Group",
+          "Coloring Books"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Cute Cats Coloring Pages, 50 Pages | Ruvoria",
-      "seo_desc": "Coloring pages with cute cats, 50 pages, from the Ruvoria Etsy shop. See the details here, then visit the Etsy shop to find the listing."
+      "seo_desc": "Coloring pages with cute cats, 50 pages, from the Ruvoria Etsy shop. See the details here, then visit the Etsy shop to find the listing.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Cute Cats Coloring Pages 50 mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Cute Cats Coloring Pages 50 mockup 8 of 8"
+          }
+        ]
+      }
     },
     {
       "slug": "alphabet-a-z-animal-coloring",
@@ -193,13 +1179,96 @@
       "format": "Coloring book",
       "keyword": "coloring pages",
       "etsy": "https://www.etsy.com/listing/4613384462/simple-coloring-page-a-z-animal-alphabet",
-      "cover": {"title": "Animal Alphabet A-Z", "color": "maroon", "motif": "doodle"},
+      "cover": {
+        "title": "Animal Alphabet A-Z",
+        "color": "maroon",
+        "motif": "doodle"
+      },
       "card": "An A to Z animal alphabet coloring book, 52 pages.",
       "answer": "Alphabet A-Z Animal Coloring is an A to Z animal alphabet coloring book with 52 pages. It comes from the Ruvoria Etsy shop.",
       "about": "An animal for every letter, from A to Z, in a 52 page coloring book.",
-      "glance": [["Pages", "52"], ["Theme", "Animal alphabet, A to Z"], ["Group", "Coloring Books"], ["Sold on", "Etsy"]],
+      "glance": [
+        [
+          "Pages",
+          "52"
+        ],
+        [
+          "Theme",
+          "Animal alphabet, A to Z"
+        ],
+        [
+          "Group",
+          "Coloring Books"
+        ],
+        [
+          "Sold on",
+          "Etsy"
+        ]
+      ],
       "seo_title": "Animal Alphabet Coloring Pages A-Z | Ruvoria",
-      "seo_desc": "Animal alphabet coloring pages from A to Z, a 52 page coloring book from the Ruvoria Etsy shop. See the details here, then buy on Etsy."
+      "seo_desc": "Animal alphabet coloring pages from A to Z, a 52 page coloring book from the Ruvoria Etsy shop. See the details here, then buy on Etsy.",
+      "images": {
+        "main": "main-800.webp",
+        "main_alt": "Alphabet A-Z Animal Coloring mockup",
+        "gallery": [
+          {
+            "full": "g01-1400.webp",
+            "thumb": "g01-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 1 of 8"
+          },
+          {
+            "full": "g02-1400.webp",
+            "thumb": "g02-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 2 of 8"
+          },
+          {
+            "full": "g03-1400.webp",
+            "thumb": "g03-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 3 of 8"
+          },
+          {
+            "full": "g04-1400.webp",
+            "thumb": "g04-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 4 of 8"
+          },
+          {
+            "full": "g05-1400.webp",
+            "thumb": "g05-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 5 of 8"
+          },
+          {
+            "full": "g06-1400.webp",
+            "thumb": "g06-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 6 of 8"
+          },
+          {
+            "full": "g07-1400.webp",
+            "thumb": "g07-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 7 of 8"
+          },
+          {
+            "full": "g08-1400.webp",
+            "thumb": "g08-240.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Alphabet A-Z Animal Coloring mockup 8 of 8"
+          }
+        ]
+      }
     }
   ]
 }

@@ -429,3 +429,14 @@ p { line-height: 1.7; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Product gallery: main image + thumbnail strip */
+.gallery { display: grid; gap: 12px; min-width: 0; }
+.gthumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 84px; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--pink) transparent; }
+.gthumb { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--marble); cursor: pointer; scroll-snap-align: start; opacity: .78; transition: opacity .2s, border-color .2s, transform .2s; }
+.gthumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gthumb:hover { opacity: 1; transform: translateY(-2px); }
+.gthumb[aria-current="true"] { opacity: 1; border-color: var(--maroon); box-shadow: 0 0 0 2px var(--pink); }
+.gthumb:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; }
+@media (min-width: 864px) { .gthumbs { grid-auto-columns: 96px; } }
+@media (prefers-reduced-motion: reduce) { .gthumb { transition: none; } }

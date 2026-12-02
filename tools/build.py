@@ -239,8 +239,38 @@ GROUP_ICON = {
 
 def image_html(prod, depth, eager=False):
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    imgs = prod.get("images")
+    if imgs:
+        src = f'{pre(depth)}assets/products/{prod["slug"]}/{imgs["main"]}'
+        return f'<img src="{src}" alt="{e(imgs["main_alt"])}" width="800" height="600" {load}>'
     return (f'<img src="{pre(depth)}assets/mockups/{prod["slug"]}.svg" '
             f'alt="Sample mockup of {e(prod["name"])}" width="800" height="600" {load}>')
+
+
+CUR = " aria-current=\"true\""
+
+
+def gallery_html(prod, depth):
+    """Main image plus thumbnail buttons. Falls back to a single image when there is no gallery."""
+    imgs = prod.get("images")
+    gal = imgs["gallery"] if imgs else []
+    if len(gal) < 2:
+        return f'<figure class="product-media card--{GROUP_CLASS[prod["group"]]}">{media_html(prod, depth, eager=True)}</figure>'
+    base = f'{pre(depth)}assets/products/{prod["slug"]}/'
+    first = gal[0]
+    thumbs = "".join(
+        f'<button class="gthumb" type="button" data-full="{base}{g["full"]}" data-w="{g["w"]}" data-h="{g["h"]}" '
+        f'data-alt="{e(g["alt"])}" aria-label="Show image {i} of {len(gal)}"'
+        f'{CUR if i == 1 else ""}>'
+        f'<img src="{base}{g["thumb"]}" alt="" width="240" height="180" loading="lazy" decoding="async"></button>'
+        for i, g in enumerate(gal, 1))
+    flag = '<span class="flag">New</span>' if prod["slug"] in NEW_SLUGS else ""
+    return (
+        f'<div class="gallery" data-gallery>'
+        f'<figure class="product-media card--{GROUP_CLASS[prod["group"]]}"><div class="media">'
+        f'<img data-gallery-main src="{base}{first["full"]}" alt="{e(first["alt"])}" width="{first["w"]}" height="{first["h"]}" loading="eager" fetchpriority="high">'
+        f'<span class="tag">{GROUP_ICON[prod["group"]]}{TAGS[prod["group"]]}</span>{flag}</div></figure>'
+        f'<div class="gthumbs" role="group" aria-label="Product images">{thumbs}</div></div>')
 
 
 def media_html(prod, depth, eager=False):
@@ -385,7 +415,7 @@ def build_product(prod):
         f'      {crumbs(1, [("Home", "../index.html"), ("Shop", "../shop.html"), (prod["name"], None)])}\n'
         '    </div>\n\n'
         '    <section class="product" aria-labelledby="product-title">\n      <div class="wrap product-grid">\n'
-        f'        <figure class="product-media card--{GROUP_CLASS[prod["group"]]}">{media_html(prod, 1, eager=True)}</figure>\n'
+        f'        {gallery_html(prod, 1)}\n'
         '        <div class="product-info">\n'
         f'          <span class="eyebrow">{e(g["name"])}</span>\n'
         f'          <h1 id="product-title">{name}</h1>\n'

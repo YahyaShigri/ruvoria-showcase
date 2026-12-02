@@ -111,3 +111,22 @@
     document.body.appendChild(panel);
   }
 })();
+
+// Product gallery: clicking a thumbnail swaps the main image.
+(function () {
+  "use strict";
+  var gal = document.querySelector("[data-gallery]");
+  if (!gal) return;
+  var main = gal.querySelector("[data-gallery-main]");
+  var thumbs = Array.prototype.slice.call(gal.querySelectorAll(".gthumb"));
+  thumbs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      main.src = t.getAttribute("data-full");
+      main.alt = t.getAttribute("data-alt");
+      main.width = +t.getAttribute("data-w");
+      main.height = +t.getAttribute("data-h");
+      thumbs.forEach(function (o) { o.removeAttribute("aria-current"); });
+      t.setAttribute("aria-current", "true");
+    });
+  });
+})();
