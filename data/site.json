@@ -1,4 +1,4 @@
 {
   "_note": "Page groups that exist so far. The build script only links to pages listed here.",
-  "enabled": ["shop", "product"]
+  "enabled": ["shop", "product", "about"]
 }
