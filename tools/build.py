@@ -1,0 +1,519 @@
+#!/usr/bin/env python3
+"""Static page generator for the Ruvoria showcase.
+
+Reads data/products.json and data/site.json, writes the HTML pages, patches the
+homepage header, product grid and footer, and rewrites sitemap.xml.
+No third-party packages. Run from anywhere:  python -I tools/build.py
+
+data/site.json "enabled" lists the page groups that exist so far, so links to
+pages that are not built yet are never written:
+  shop, product, about, contact, legal
+Prices are NOT part of this site until the owner confirms them on Etsy.
+Domain is Pending: canonical, sitemap and JSON-LD urls use https://ruvoria.com/.
+"""
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://ruvoria.com"  # Pending: domain not confirmed
+ETSY_SHOP = "https://www.etsy.com/shop/Ruvoria"
+SOCIALS = [
+    ("YouTube", "https://www.youtube.com/@Ruvoria"),
+    ("TikTok", "https://www.tiktok.com/@ruvoria"),
+    ("Instagram", "https://www.instagram.com/ruvoria.shop"),
+    ("Facebook", "https://www.facebook.com/Ruvoria"),
+    ("Pinterest", "https://www.pinterest.com/Ruvoria"),
+]
+LEGAL = [
+    ("privacy", "Privacy Policy", "privacy.html"),
+    ("terms", "Terms of Service", "terms.html"),
+    ("refund", "Refund Policy", "refund.html"),
+]
+TAGS = {"html-planners": "HTML app", "pdf-planners": "PDF", "coloring-books": "Coloring"}
+e = html.escape
+
+with open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8") as fh:
+    DATA = json.load(fh)
+with open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8") as fh:
+    ENABLED = set(json.load(fh)["enabled"])
+GROUPS = DATA["groups"]
+PRODUCTS = DATA["products"]
+GROUP = {g["id"]: g for g in GROUPS}
+
+
+def pre(depth):
+    return "../" * depth
+
+
+def write(rel, text):
+    path = os.path.join(ROOT, *rel.split("/"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def check_len(label, title, desc):
+    if len(title) >= 60:
+        raise SystemExit(f"{label}: title is {len(title)} chars, must be under 60")
+    if not (120 <= len(desc) <= 154):
+        raise SystemExit(f"{label}: description is {len(desc)} chars, want 120 to 154")
+
+
+# ---------- shared parts ----------
+def nav_links(depth, current=None):
+    items = [("shop", "Shop", "shop.html"), ("about", "About", "about.html"), ("contact", "Contact", "contact.html")]
+    out = []
+    for key, label, href in items:
+        if key in ENABLED:
+            cur = ' aria-current="page"' if current == key else ""
+            out.append(f'        <a class="nav-link" href="{pre(depth)}{href}"{cur}>{label}</a>')
+    return "\n".join(out)
+
+
+def drawer_html(depth, current=None):
+    return (
+        '<nav id="drawer" class="drawer" aria-label="Main">\n'
+        '        <div class="drawer-head">\n'
+        '          <span class="brand">Ruvoria</span>\n'
+        '          <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>\n'
+        '        </div>\n'
+        f'{nav_links(depth, current)}\n'
+        f'        <a class="btn btn-primary" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer">Visit Etsy shop</a>\n'
+        '      </nav>'
+    )
+
+
+def header_html(depth, current=None):
+    p = pre(depth)
+    return (
+        '  <header class="site-header">\n'
+        '    <div class="wrap header-bar">\n'
+        f'      <a class="brand" href="{p}index.html" aria-label="Ruvoria, home">\n'
+        f'        <img src="{p}favicon.svg" alt="" aria-hidden="true" width="32" height="32">\n'
+        '        Ruvoria\n'
+        '      </a>\n'
+        '      <button class="hamburger" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">\n'
+        '        <span></span><span></span><span></span>\n'
+        '      </button>\n'
+        '      <div class="shade" aria-hidden="true"></div>\n'
+        f'      {drawer_html(depth, current)}\n'
+        '    </div>\n'
+        '  </header>\n'
+    )
+
+
+def footer_html(depth):
+    p = pre(depth)
+    explore = []
+    for key, label, href in [("shop", "Shop", "shop.html"), ("about", "About", "about.html"), ("contact", "Contact", "contact.html")]:
+        if key in ENABLED:
+            explore.append(f'            <li><a href="{p}{href}">{label}</a></li>')
+    legal = []
+    if "legal" in ENABLED:
+        for _, label, href in LEGAL:
+            legal.append(f'            <li><a href="{p}{href}">{label}</a></li>')
+    find = [f'            <li><a href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer">Etsy</a></li>']
+    for name, url in SOCIALS:
+        find.append(f'            <li><a href="{url}" target="_blank" rel="noopener noreferrer">{name}</a></li>')
+    cols = [
+        '        <div>\n          <div class="footer-brand">Ruvoria</div>\n          <p>Digital planners and coloring books, sold on Etsy.</p>\n        </div>'
+    ]
+    if explore:
+        cols.append('        <div>\n          <h2>Explore</h2>\n          <ul class="footer-links">\n' + "\n".join(explore) + "\n          </ul>\n        </div>")
+    if legal:
+        cols.append('        <div>\n          <h2>Legal</h2>\n          <ul class="footer-links">\n' + "\n".join(legal) + "\n          </ul>\n        </div>")
+    cols.append('        <div>\n          <h2>Find us</h2>\n          <ul class="footer-links">\n' + "\n".join(find) + "\n          </ul>\n        </div>")
+    return (
+        '  <footer class="site-footer">\n    <div class="wrap">\n      <div class="footer-grid">\n'
+        + "\n".join(cols)
+        + '\n      </div>\n      <div class="footer-bottom">&copy; 2026 Ruvoria. All rights reserved.</div>\n    </div>\n  </footer>'
+    )
+
+
+def crumbs(depth, trail):
+    """trail: list of (label, href or None). Last item is the current page."""
+    items = []
+    for i, (label, href) in enumerate(trail):
+        if href and i < len(trail) - 1:
+            items.append(f'<li><a href="{href}">{e(label)}</a></li>')
+        else:
+            items.append(f'<li aria-current="page">{e(label)}</li>')
+    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(items) + "</ol></nav>"
+
+
+def ld(obj):
+    return '  <script type="application/ld+json">\n  ' + json.dumps(obj, indent=2).replace("\n", "\n  ") + "\n  </script>\n"
+
+
+def breadcrumb_ld(trail):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": f"{SITE}/{path}"}
+            for i, (name, path) in enumerate(trail)
+        ],
+    }
+
+
+def shell(depth, title, desc, path, body, current=None, jsonld=(), noindex=False):
+    p = pre(depth)
+    robots = '  <meta name="robots" content="noindex">\n' if noindex else ""
+    return (
+        '<!doctype html>\n<html lang="en">\n<head>\n'
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"  <title>{e(title)}</title>\n"
+        f'  <meta name="description" content="{e(desc)}">\n'
+        f"{robots}"
+        "  <!-- Domain is Pending. Canonical, Open Graph and JSON-LD urls assume https://ruvoria.com/ until the domain is confirmed. -->\n"
+        f'  <link rel="canonical" href="{SITE}/{path}">\n'
+        '  <meta property="og:type" content="website">\n'
+        '  <meta property="og:site_name" content="Ruvoria">\n'
+        f'  <meta property="og:title" content="{e(title)}">\n'
+        f'  <meta property="og:description" content="{e(desc)}">\n'
+        f'  <meta property="og:url" content="{SITE}/{path}">\n'
+        '  <meta name="theme-color" content="#793749">\n'
+        f'  <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">\n'
+        '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap">\n'
+        f'  <link rel="stylesheet" href="{p}css/style.css">\n'
+        + "".join(ld(j) for j in jsonld)
+        + "</head>\n<body>\n"
+        '  <a class="skip-link" href="#main">Skip to content</a>\n\n'
+        + header_html(depth, current)
+        + '\n  <main id="main">\n'
+        + body
+        + "\n  </main>\n\n"
+        + footer_html(depth)
+        + f'\n\n  <script src="{p}js/main.js" defer></script>\n</body>\n</html>\n'
+    )
+
+
+# ---------- components ----------
+def buy_button(prod, extra_class=""):
+    cls = ("btn btn-etsy " + extra_class).strip()
+    if prod["etsy"]:
+        return (f'<a class="{cls}" href="{prod["etsy"]}" target="_blank" rel="noopener noreferrer" '
+                f'aria-label="Buy {e(prod["name"])} on Etsy">Buy on Etsy</a>')
+    return (f'<a class="{cls}" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="See {e(prod["name"])} in the Ruvoria Etsy shop">See it in the shop</a>')
+
+
+def cover_html(prod, large=False):
+    c = prod["cover"]
+    size = " cover-lg" if large else ""
+    return (f'<div class="cover cover-{c["color"]} motif-{c["motif"]}{size}" aria-hidden="true">'
+            f'<span class="cover-tag">{TAGS[prod["group"]]}</span><span class="cover-title">{e(c["title"])}</span></div>')
+
+
+def product_href(prod, depth):
+    return f'{pre(depth)}product/{prod["slug"]}.html'
+
+
+def card_html(prod, depth, indent="            "):
+    with_details = "product" in ENABLED
+    pending = ' data-link-status="pending"' if not prod["etsy"] else ""
+    name = e(prod["name"])
+    title = f'<a class="card-link" href="{product_href(prod, depth)}">{name}</a>' if with_details else name
+    actions = []
+    if with_details:
+        actions.append(f'<a class="btn btn-secondary" href="{product_href(prod, depth)}" aria-label="View details for {name}">View details</a>')
+    actions.append(buy_button(prod))
+    i = indent
+    return (
+        f'{i}<article class="card"{pending}>\n'
+        f'{i}  {cover_html(prod)}\n'
+        f'{i}  <div class="card-body">\n'
+        f'{i}    <h4>{title}</h4>\n'
+        f'{i}    <p>{e(prod["card"])}</p>\n'
+        f'{i}    <div class="card-actions">{"".join(actions)}</div>\n'
+        f'{i}  </div>\n'
+        f'{i}</article>'
+    )
+
+
+def group_products(gid):
+    return [p for p in PRODUCTS if p["group"] == gid]
+
+
+def groups_block(depth, heading_tag="h3", with_ids=False, indent="        "):
+    out = []
+    for g in GROUPS:
+        gid = g["id"]
+        hid = f"cat-{gid}"
+        cards = "\n".join(card_html(p, depth, indent + "    ") for p in group_products(gid))
+        sec_id = f' id="{gid}"' if with_ids else ""
+        out.append(
+            f'{indent}<div class="category"{sec_id} aria-labelledby="{hid}">\n'
+            f'{indent}  <div class="category-head"><{heading_tag} id="{hid}">{e(g["name"])}</{heading_tag}><span>{e(g["blurb"])}</span></div>\n'
+            f'{indent}  <div class="grid">\n{cards}\n{indent}  </div>\n'
+            f'{indent}</div>'
+        )
+    return "\n\n".join(out)
+
+
+def counts():
+    return {g["id"]: len(group_products(g["id"])) for g in GROUPS}
+
+
+# ---------- pages ----------
+def build_shop():
+    c = counts()
+    n = len(PRODUCTS)
+    title = "Shop Digital Planners and Coloring Books | Ruvoria"
+    desc = (f"Browse all {n} Ruvoria products: HTML planners, PDF budget planners and printable coloring books. "
+            "Every purchase happens on Etsy.")
+    check_len("shop", title, desc)
+    answer = (f"Ruvoria has {n} products in three groups: {c['html-planners']} HTML planners, "
+              f"{c['pdf-planners']} PDF planners, and {c['coloring-books']} coloring books. Every purchase happens on Etsy.")
+    chips = "".join(f'<a class="btn btn-secondary" href="#{g["id"]}">{e(g["name"])}</a>' for g in GROUPS)
+    groups = ""
+    for g in GROUPS:
+        gid = g["id"]
+        cards = "\n".join(card_html(p, 0, "            ") for p in group_products(gid))
+        groups += (
+            f'    <section id="{gid}" class="section section-tight" aria-labelledby="h-{gid}">\n'
+            '      <div class="wrap">\n'
+            f'        <div class="category-head"><h2 id="h-{gid}">{e(g["name"])}</h2><span>{e(g["blurb"])}</span></div>\n'
+            f'        <div class="grid">\n{cards}\n        </div>\n'
+            '      </div>\n    </section>\n\n'
+        )
+    body = (
+        '    <section class="page-hero">\n      <div class="wrap">\n'
+        f'        {crumbs(0, [("Home", "index.html"), ("Shop", None)])}\n'
+        '        <h1>Shop planners and coloring books</h1>\n'
+        f'        <p class="answer">{e(answer)}</p>\n'
+        f'        <div class="chips">{chips}</div>\n'
+        '      </div>\n    </section>\n\n'
+        + groups
+        + '    <section class="section band" aria-labelledby="format-title">\n      <div class="wrap">\n'
+        '        <div class="section-head"><h2 id="format-title">Which format fits?</h2>'
+        '<p>Ruvoria planners come as apps and as documents. The coloring books are printable.</p></div>\n'
+        '        <div class="table-wrap"><table class="tbl">\n'
+        '          <thead><tr><th scope="col">Group</th><th scope="col">What it is</th></tr></thead>\n'
+        '          <tbody>\n'
+        '            <tr><th scope="row">HTML Planners</th><td>An app you open in a web browser.</td></tr>\n'
+        '            <tr><th scope="row">PDF Planners</th><td>A document you view or print.</td></tr>\n'
+        '            <tr><th scope="row">Coloring Books</th><td>Printable coloring pages and activity packs.</td></tr>\n'
+        '          </tbody>\n        </table></div>\n'
+        '      </div>\n    </section>\n\n'
+        '    <section class="section" aria-labelledby="cta-title">\n      <div class="wrap cta">\n'
+        '        <h2 id="cta-title">Buying happens on Etsy</h2>\n'
+        '        <p>This website is the showcase. Checkout happens on Etsy, so every Buy on Etsy button opens the listing in the Ruvoria Etsy shop.</p>\n'
+        f'        <a class="btn btn-primary" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer">Visit the Etsy shop</a>\n'
+        '      </div>\n    </section>'
+    )
+    trail = [("Home", ""), ("Shop", "shop.html")]
+    jsonld = [breadcrumb_ld(trail)]
+    if "product" in ENABLED:
+        jsonld.append({
+            "@context": "https://schema.org", "@type": "ItemList", "name": "Ruvoria products",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": f'{SITE}/product/{p["slug"]}.html'}
+                for i, p in enumerate(PRODUCTS)
+            ],
+        })
+    write("shop.html", shell(0, title, desc, "shop.html", body, current="shop", jsonld=jsonld))
+
+
+def build_product(prod):
+    name = e(prod["name"])
+    g = GROUP[prod["group"]]
+    title, desc = prod["seo_title"], prod["seo_desc"]
+    check_len(prod["slug"], title, desc)
+    path = f'product/{prod["slug"]}.html'
+    glance = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in prod["glance"])
+    if prod["etsy"]:
+        where = (f'<p>Checkout happens on Etsy, not on this website. Press the button to open {name} in the Ruvoria Etsy shop.</p>')
+    else:
+        where = (f'<p>Checkout happens on Etsy, not on this website. Open the Ruvoria Etsy shop to find {name}.</p>')
+    others = [p for p in group_products(prod["group"]) if p["slug"] != prod["slug"]][:3]
+    related = ""
+    if others:
+        cards = "\n".join(card_html(p, 1, "            ") for p in others)
+        related = (
+            '    <section class="section band" aria-labelledby="more-title">\n      <div class="wrap">\n'
+            f'        <div class="section-head"><h2 id="more-title">More from {e(g["name"])}</h2></div>\n'
+            f'        <div class="grid">\n{cards}\n        </div>\n'
+            '      </div>\n    </section>'
+        )
+    body = (
+        '    <div class="wrap page-top">\n'
+        f'      {crumbs(1, [("Home", "../index.html"), ("Shop", "../shop.html"), (prod["name"], None)])}\n'
+        '    </div>\n\n'
+        '    <section class="product" aria-labelledby="product-title">\n      <div class="wrap product-grid">\n'
+        f'        {cover_html(prod, large=True)}\n'
+        '        <div class="product-info">\n'
+        f'          <span class="eyebrow">{e(g["name"])}</span>\n'
+        f'          <h1 id="product-title">{name}</h1>\n'
+        f'          <p class="answer">{e(prod["answer"])}</p>\n'
+        f'          <div class="hero-actions">{buy_button(prod)}<a class="btn btn-secondary" href="../shop.html">Back to the shop</a></div>\n'
+        '        </div>\n      </div>\n    </section>\n\n'
+        '    <section class="section section-tight" aria-labelledby="glance-title">\n      <div class="wrap two-col">\n'
+        f'        <div><h2 id="glance-title">At a glance</h2><dl class="glance">{glance}</dl></div>\n'
+        f'        <div><h2>About this product</h2><p>{e(prod["about"])}</p>\n'
+        f'          <h3 class="sub">Where to buy</h3>{where}</div>\n'
+        '      </div>\n    </section>\n\n'
+        + related
+    )
+    trail = [("Home", ""), ("Shop", "shop.html"), (prod["name"], path)]
+    product_ld = {
+        "@context": "https://schema.org", "@type": "Product", "name": prod["name"],
+        "description": prod["answer"], "category": g["name"],
+        "brand": {"@type": "Brand", "name": "Ruvoria"}, "url": f"{SITE}/{path}",
+    }
+    if prod["etsy"]:
+        product_ld["sameAs"] = [prod["etsy"]]
+    write(path, shell(1, title, desc, path, body, current="shop", jsonld=[breadcrumb_ld(trail), product_ld]))
+
+
+def build_about():
+    c = counts()
+    title = "About Ruvoria | Planners and Coloring Books on Etsy"
+    desc = ("Ruvoria is an Etsy shop for digital planners and coloring books. Learn what the shop makes, "
+            "how buying works, and where to find Ruvoria online.")
+    check_len("about", title, desc)
+    cards = ""
+    for g in GROUPS:
+        n = c[g["id"]]
+        cards += (
+            '          <li class="info-card">\n'
+            f'            <h3>{e(g["name"])}</h3>\n'
+            f'            <p>{n} products. {e(g["blurb"])}.</p>\n'
+            f'            <a href="shop.html#{g["id"]}">See {e(g["name"])}</a>\n'
+            '          </li>\n'
+        )
+    socials = "".join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{n}</a></li>' for n, u in SOCIALS)
+    body = (
+        '    <section class="page-hero">\n      <div class="wrap">\n'
+        f'        {crumbs(0, [("Home", "index.html"), ("About", None)])}\n'
+        '        <h1>About Ruvoria</h1>\n'
+        '        <p class="answer">Ruvoria is an Etsy shop that makes digital planners and coloring books. '
+        'This website shows the collection and sends you to Etsy to buy.</p>\n'
+        '      </div>\n    </section>\n\n'
+        '    <section class="section section-tight" aria-labelledby="make-title">\n      <div class="wrap">\n'
+        '        <div class="section-head"><h2 id="make-title">What Ruvoria makes</h2>'
+        '<p>Three groups of products, all sold on Etsy.</p></div>\n'
+        f'        <ul class="info-grid">\n{cards}        </ul>\n'
+        '      </div>\n    </section>\n\n'
+        '    <section class="section band" aria-labelledby="buy-title">\n      <div class="wrap">\n'
+        '        <div class="section-head"><h2 id="buy-title">How buying works</h2>'
+        '<p>This website is the showcase. Etsy handles the checkout.</p></div>\n'
+        '        <ol class="steps">\n'
+        '          <li><div><h3>Pick a product</h3><p>Browse the shop and find the planner or coloring pack you need.</p></div></li>\n'
+        '          <li><div><h3>Open it on Etsy</h3><p>Press Buy on Etsy. The listing opens in the Ruvoria Etsy shop in a new tab.</p></div></li>\n'
+        '          <li><div><h3>Check out on Etsy</h3><p>You pay on Etsy. Ruvoria does not take payments on this website.</p></div></li>\n'
+        '        </ol>\n      </div>\n    </section>\n\n'
+        '    <section class="section" aria-labelledby="find-title">\n      <div class="wrap">\n'
+        '        <div class="section-head"><h2 id="find-title">Find Ruvoria online</h2>'
+        '<p>New planners and coloring packs appear on these channels.</p></div>\n'
+        f'        <ul class="social">{socials}</ul>\n'
+        '      </div>\n    </section>'
+    )
+    trail = [("Home", ""), ("About", "about.html")]
+    write("about.html", shell(0, title, desc, "about.html", body, current="about", jsonld=[breadcrumb_ld(trail)]))
+
+
+def build_contact():
+    title = "Contact Ruvoria | Etsy Shop and Social Channels"
+    desc = ("Reach Ruvoria through the Etsy shop, YouTube, TikTok, Instagram, Facebook or Pinterest. "
+            "Questions about an order go through Etsy.")
+    check_len("contact", title, desc)
+    tiles = f'<li><a class="tile" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer"><strong>Etsy shop</strong><span>Products and order questions</span></a></li>'
+    for name, url in SOCIALS:
+        tiles += f'<li><a class="tile" href="{url}" target="_blank" rel="noopener noreferrer"><strong>{name}</strong><span>Follow and message on {name}</span></a></li>'
+    body = (
+        '    <section class="page-hero">\n      <div class="wrap">\n'
+        f'        {crumbs(0, [("Home", "index.html"), ("Contact", None)])}\n'
+        '        <h1>Contact Ruvoria</h1>\n'
+        '        <p class="answer">You can reach Ruvoria through the Etsy shop or on any channel below. '
+        'Purchases happen on Etsy, so questions about an order go through your Etsy account.</p>\n'
+        '      </div>\n    </section>\n\n'
+        '    <section class="section section-tight" aria-labelledby="where-title">\n      <div class="wrap">\n'
+        '        <div class="section-head"><h2 id="where-title">Where to find Ruvoria</h2></div>\n'
+        f'        <ul class="tiles">{tiles}</ul>\n'
+        '      </div>\n    </section>\n'
+        '    <!-- Contact form: Pending. Formspree form ID not set yet (see .env.example FORMSPREE_FORM_ID). -->'
+    )
+    trail = [("Home", ""), ("Contact", "contact.html")]
+    write("contact.html", shell(0, title, desc, "contact.html", body, current="contact",
+                                jsonld=[breadcrumb_ld(trail)]))
+
+
+def build_legal():
+    for key, label, href in LEGAL:
+        title = f"{label} | Ruvoria"
+        desc = (f"{label} for the Ruvoria website. The full text of this page is Pending and will be added "
+                "before the website goes live.")
+        check_len(key, title, desc)
+        body = (
+            '    <section class="page-hero">\n      <div class="wrap">\n'
+            f'        {crumbs(0, [("Home", "index.html"), (label, None)])}\n'
+            f'        <h1>{e(label)}</h1>\n'
+            '      </div>\n    </section>\n\n'
+            '    <section class="section section-tight">\n      <div class="wrap prose">\n'
+            '        <div class="notice" role="note">\n'
+            '          <strong>Content Pending</strong>\n'
+            f'          <p>The text of the {e(label)} is Pending. It will be added before the website goes live.</p>\n'
+            '        </div>\n'
+            '        <p><a class="btn btn-secondary" href="index.html">Back to the homepage</a></p>\n'
+            '      </div>\n    </section>'
+        )
+        trail = [("Home", ""), (label, href)]
+        write(href, shell(0, title, desc, href, body, jsonld=[breadcrumb_ld(trail)], noindex=True))
+
+
+# ---------- homepage patch ----------
+def patch_home():
+    path = os.path.join(ROOT, "index.html")
+    with open(path, encoding="utf-8") as fh:
+        t = fh.read()
+    t = re.sub(r'<nav id="drawer".*?</nav>', lambda m: drawer_html(0), t, count=1, flags=re.S)
+    t = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer_html(0).lstrip(), t, count=1, flags=re.S)
+    block = groups_block(0, "h3", with_ids=False)
+    t, n = re.subn(r"(<!-- build:products -->\n).*?(\n\s*<!-- /build:products -->)",
+                   lambda m: m.group(1) + block + m.group(2), t, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("index.html is missing the build:products markers")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(t)
+
+
+def build_sitemap():
+    urls = [f"{SITE}/"]
+    for key, href in (("shop", "shop.html"), ("about", "about.html"), ("contact", "contact.html")):
+        if key in ENABLED:
+            urls.append(f"{SITE}/{href}")
+    if "product" in ENABLED:
+        urls += [f'{SITE}/product/{p["slug"]}.html' for p in PRODUCTS]
+    body = "\n".join(f"  <url>\n    <loc>{u}</loc>\n  </url>" for u in urls)
+    write("sitemap.xml",
+          '<?xml version="1.0" encoding="UTF-8"?>\n'
+          "<!-- Domain is Pending. Update the loc values once the domain is confirmed. Legal pages are noindex while their text is Pending. -->\n"
+          f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n')
+
+
+def main():
+    patch_home()
+    if "shop" in ENABLED:
+        build_shop()
+    if "product" in ENABLED:
+        for p in PRODUCTS:
+            build_product(p)
+    if "about" in ENABLED:
+        build_about()
+    if "contact" in ENABLED:
+        build_contact()
+    if "legal" in ENABLED:
+        build_legal()
+    build_sitemap()
+    print("built. enabled:", ", ".join(sorted(ENABLED)))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
