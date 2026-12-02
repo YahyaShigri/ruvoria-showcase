@@ -337,7 +337,7 @@ def build_product(prod):
     if others:
         cards = "\n".join(card_html(p, 1, "            ") for p in others)
         related = (
-            '    <section class="section band" aria-labelledby="more-title">\n      <div class="wrap">\n'
+            '    <section class="section related" aria-labelledby="more-title">\n      <div class="wrap">\n'
             f'        <div class="section-head"><h2 id="more-title">More from {e(g["name"])}</h2></div>\n'
             f'        <div class="grid">\n{cards}\n        </div>\n'
             '      </div>\n    </section>'
