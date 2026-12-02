@@ -1,0 +1,50 @@
+{
+  "_note": "Text of the three legal pages. HTML is allowed inside the section bodies. Keep every statement true to how the site works: showcase only, checkout on Etsy, digital downloads, no accounts, no payments, no personal data collected.",
+  "updated": "2 December 2026",
+  "pages": {
+    "privacy": {
+      "desc": "Privacy Policy for the Ruvoria website. Learn what data the site collects, how it uses cookies, and how to contact Ruvoria with questions.",
+      "intro": "This Privacy Policy explains how the Ruvoria website handles information. Ruvoria is an Etsy shop that sells digital planners and printable coloring books. This website is a showcase for those products. Purchases and payments happen on Etsy, not on this website.",
+      "sections": [
+        ["The short version", "<p>This website has no accounts, takes no payments and does not ask you for personal information. It does not use advertising or analytics tools, and it does not set cookies of its own.</p>"],
+        ["Information we collect", "<p>We do not collect personal information through this website. There are no sign-up forms, accounts, comments or checkout pages.</p><p>If you contact Ruvoria through Etsy or a social channel, that conversation takes place on that platform and is covered by that platform's own privacy policy.</p>"],
+        ["Hosting and server logs", "<p>The website is hosted by Vercel. Like most web hosts, the hosting service may automatically process technical information such as your IP address, browser type and the pages you request. This is used to deliver the website and keep it secure. Ruvoria does not use this information to identify individual visitors.</p>"],
+        ["Cookies", "<p>The website does not set its own cookies and does not use cookies or browser storage for tracking, analytics or advertising.</p>"],
+        ["Third-party services and links", "<ul><li><strong>Fonts.</strong> Pages load the Inter and Poppins fonts from Google Fonts. When your browser requests these fonts, Google receives technical information such as your IP address. Google's own privacy policy applies to that request.</li><li><strong>Links to other sites.</strong> The website links to the Ruvoria Etsy shop and to Ruvoria's pages on YouTube, TikTok, Instagram, Facebook and Pinterest. When you follow a link you leave this website, and the privacy policy and cookies of that service apply.</li><li><strong>Etsy.</strong> Etsy handles all checkout, payment and order information. Ruvoria does not collect or store your payment details.</li></ul>"],
+        ["Children", "<p>This website does not collect personal information from anyone, including children.</p>"],
+        ["Changes to this policy", "<p>This policy may be updated from time to time. The date at the top of this page shows when it was last changed.</p>"],
+        ["Contact", "<p>If you have a question about this policy, contact Ruvoria through the Ruvoria Etsy shop or one of the channels on the <a href=\"contact.html\">Contact page</a>.</p>"]
+      ]
+    },
+    "terms": {
+      "desc": "Terms of Service for the Ruvoria website: how the site works, the personal use license for digital products, and what is not allowed.",
+      "intro": "These Terms of Service apply to your use of the Ruvoria website. By using the website you agree to them. If you do not agree, please do not use the website.",
+      "sections": [
+        ["About this website", "<p>Ruvoria is an Etsy shop that sells digital planners (HTML apps and PDF) and printable coloring books. This website is a showcase only. It shows the products and links to Etsy, where you buy them. You cannot create an account, place an order or pay on this website.</p>"],
+        ["Buying on Etsy", "<p>All purchases, payments and order handling take place on Etsy and are subject to Etsy's own terms and policies. The Etsy listing is the place to check what a product includes and its current details. If anything on this website differs from the Etsy listing, the Etsy listing applies.</p>"],
+        ["Digital products", "<p>Ruvoria products are digital downloads. Nothing is shipped to you. HTML planners are apps that open in a web browser, PDF planners are documents you can view or print, and coloring books are printable.</p>"],
+        ["License: personal use", "<p>When you buy a Ruvoria product on Etsy, you receive a license to use it for your own personal use. This includes using the planner yourself and printing pages from a PDF or coloring book for your own use.</p>"],
+        ["What is not allowed", "<ul><li>Reselling, redistributing or sharing the files, or sharing links to download them.</li><li>Uploading the files to a website, file-sharing service or marketplace.</li><li>Claiming the products or their designs as your own work.</li><li>Using the products, or parts of them, in anything you sell or give away.</li><li>Using the products for commercial purposes.</li></ul><p>Ruvoria keeps all rights in its products, designs, images, text and logo. Buying a product does not transfer ownership of them.</p>"],
+        ["Website content", "<p>The text, images, mockups and logo on this website belong to Ruvoria. Please do not copy or reuse them without permission.</p>"],
+        ["Availability and changes", "<p>Ruvoria may change, add or remove products and website content at any time. We try to keep the website accurate, but it is provided as it is, without guarantees that it is complete or error-free.</p>"],
+        ["Links to other sites", "<p>The website links to Etsy and to social media services. Ruvoria is not responsible for the content or practices of those sites.</p>"],
+        ["Limit of liability", "<p>To the extent the law allows, Ruvoria is not liable for any loss that results from using this website or from relying on its content.</p>"],
+        ["Refunds", "<p>See the <a href=\"refund.html\">Refund Policy</a> for how refunds and problems with digital downloads are handled.</p>"],
+        ["Changes to these terms", "<p>These terms may be updated from time to time. The date at the top of this page shows when they were last changed. Continuing to use the website after a change means you accept the updated terms.</p>"],
+        ["Contact", "<p>If you have a question about these terms, contact Ruvoria through the Ruvoria Etsy shop or one of the channels on the <a href=\"contact.html\">Contact page</a>.</p>"]
+      ]
+    },
+    "refund": {
+      "desc": "Refund Policy for Ruvoria digital downloads. Purchases are made on Etsy, and any problem with a file is resolved through Etsy.",
+      "intro": "This Refund Policy explains how refunds and problems with orders are handled for Ruvoria products. All Ruvoria purchases are made on Etsy, and this website does not take payments, so refunds and order issues are handled through Etsy.",
+      "sections": [
+        ["Digital downloads", "<p>Ruvoria products are digital downloads, and nothing is shipped. Because a digital file cannot be returned once you have it, refunds and exchanges are generally not offered after a purchase. Please read the listing on Etsy carefully before you buy, including the description and photos.</p>"],
+        ["If something is wrong", "<p>If a file is wrong, will not open or download, or is missing something that the listing says is included, please contact Ruvoria through Etsy. Open your order in your Etsy purchases, send a message, and describe the problem, including what you expected and what happened. Ruvoria will work with you to resolve it through Etsy.</p>"],
+        ["If the problem is not resolved", "<p>If you and Ruvoria cannot resolve a problem through messages, you can use Etsy's help process for orders. Etsy's own policies and decisions apply to refunds and payment disputes.</p>"],
+        ["Payments and charges", "<p>Questions about payments, charges or duplicate orders are handled by Etsy, because Etsy processes the payment. Ruvoria does not receive or store your payment details.</p>"],
+        ["Not usually covered", "<p>Refunds are generally not given for a change of mind, buying a product by mistake, or no longer needing it.</p>"],
+        ["Contact", "<p>If you need help with an order, contact Ruvoria through the Ruvoria Etsy shop. For other questions, see the <a href=\"contact.html\">Contact page</a>.</p>"]
+      ]
+    }
+  }
+}

@@ -527,27 +527,32 @@ def build_contact():
 
 
 def build_legal():
+    with open(os.path.join(ROOT, "data", "legal.json"), encoding="utf-8") as fh:
+        legal = json.load(fh)
+    updated = legal["updated"]
     for key, label, href in LEGAL:
+        page = legal["pages"][key]
         title = f"{label} | Ruvoria"
-        desc = (f"{label} for the Ruvoria website. The full text of this page is Pending and will be added "
-                "before the website goes live.")
+        desc = page["desc"]
         check_len(key, title, desc)
+        sections = "\n".join(
+            f'        <h2>{e(h)}</h2>\n        {text}' for h, text in page["sections"]
+        )
         body = (
             '    <section class="page-hero">\n      <div class="wrap">\n'
             f'        {crumbs(0, [("Home", "/"), (label, None)])}\n'
             '        <span class="eyebrow">Legal</span>\n'
             f'        <h1>{e(label.rpartition(" ")[0])} <span class="accent">{e(label.rpartition(" ")[2])}</span></h1>\n'
+            f'        <p class="answer">{e(page["intro"])}</p>\n'
             '      </div>\n    </section>\n\n'
-            '    <section class="section section-tight">\n      <div class="wrap prose">\n'
-            '        <div class="notice" role="note">\n'
-            '          <strong>Content Pending</strong>\n'
-            f'          <p>The text of the {e(label)} is Pending. It will be added before the website goes live.</p>\n'
-            '        </div>\n'
-            '        <p><a class="btn btn-secondary" href="/">Back to the homepage</a></p>\n'
+            '    <section class="section section-tight">\n      <div class="wrap prose legal">\n'
+            f'        <p class="legal-updated">Last updated: {e(updated)}</p>\n'
+            f'{sections}\n'
+            '        <p class="legal-back"><a class="btn btn-secondary" href="/">Back to the homepage</a></p>\n'
             '      </div>\n    </section>'
         )
         trail = [("Home", ""), (label, href)]
-        write(href, shell(0, title, desc, href, body, jsonld=[breadcrumb_ld(trail)], noindex=True))
+        write(href, shell(0, title, desc, href, body, jsonld=[breadcrumb_ld(trail)]))
 
 
 # ---------- homepage patch ----------
@@ -577,10 +582,12 @@ def build_sitemap():
             urls.append(f"{SITE}/{href}")
     if "product" in ENABLED:
         urls += [f'{SITE}/product/{p["slug"]}.html' for p in PRODUCTS]
+    if "legal" in ENABLED:
+        urls += [f"{SITE}/{href}" for _, _, href in LEGAL]
     body = "\n".join(f"  <url>\n    <loc>{u}</loc>\n  </url>" for u in urls)
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
-          "<!-- Domain is Pending. Update the loc values once the domain is confirmed. Legal pages are noindex while their text is Pending. -->\n"
+          "<!-- Domain is Pending. Update the loc values once the domain is confirmed. -->\n"
           f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n')
 
 

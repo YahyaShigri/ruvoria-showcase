@@ -9,7 +9,7 @@ Status: all pages built, previewed locally. Domain and hosting are Pending. Not 
 - `shop.html` Shop, all products grouped by type
 - `product/<name>.html` one page per product
 - `about.html`, `contact.html`
-- `privacy.html`, `terms.html`, `refund.html` (placeholders, content Pending, noindex)
+- `privacy.html`, `terms.html`, `refund.html` (full text from `data/legal.json`, indexed and listed in the sitemap)
 
 ## How the pages are made
 Product data lives in `data/products.json`. `tools/build.py` writes the shop page, the product pages, the legal pages, the shared header and footer, the homepage product grid, and `sitemap.xml`.

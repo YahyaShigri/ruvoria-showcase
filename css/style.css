@@ -1,4 +1,4 @@
-/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
+﻿/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
 :root {
   --maroon: #793749;
   --pink: #F0ACBF;
@@ -544,3 +544,16 @@ html.lb-open { overflow: hidden; }
 .footer-home:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 .footer-home .footer-logo { display: block; margin-bottom: 0; }
 .footer-home + .footer-brand { margin-top: 14px; }
+
+/* Legal pages */
+.legal { max-width: 1160px; }
+.legal > * { max-width: 760px; }
+.legal-updated { margin: 0 0 28px; color: var(--muted); font-size: .9375rem; }
+.legal h2 { margin: 36px 0 10px; font-size: 1.375rem; font-weight: 600; letter-spacing: -.01em; }
+.legal h2:first-of-type { margin-top: 0; }
+.legal p, .legal li { color: var(--ink); line-height: 1.75; }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 1.25rem; display: grid; gap: 8px; }
+.legal li::marker { color: var(--maroon); }
+.legal a:not(.btn) { color: var(--maroon); text-underline-offset: 3px; }
+.legal-back { margin-top: 36px; }
