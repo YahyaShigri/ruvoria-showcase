@@ -1,0 +1,4 @@
+# Domain is Pending. Update the Sitemap url once the domain is confirmed.
+User-agent: *
+Allow: /
+Sitemap: https://ruvoria.com/sitemap.xml
