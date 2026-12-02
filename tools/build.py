@@ -20,13 +20,16 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ruvoria.com"  # Pending: domain not confirmed
 ETSY_SHOP = "https://www.etsy.com/shop/Ruvoria"
+# (label, url, icon file in assets/icons, contact tile line). Icons are the official Simple Icons (CC0).
 SOCIALS = [
-    ("YouTube", "https://www.youtube.com/@Ruvoria"),
-    ("TikTok", "https://www.tiktok.com/@ruvoria"),
-    ("Instagram", "https://www.instagram.com/ruvoria.shop"),
-    ("Facebook", "https://www.facebook.com/Ruvoria"),
-    ("Pinterest", "https://www.pinterest.com/Ruvoria"),
+    ("Etsy", ETSY_SHOP, "etsy", "Products and order questions"),
+    ("YouTube", "https://www.youtube.com/@Ruvoria", "youtube", "Follow and message on YouTube"),
+    ("TikTok", "https://www.tiktok.com/@ruvoria", "tiktok", "Follow and message on TikTok"),
+    ("Instagram", "https://www.instagram.com/ruvoria.shop", "instagram", "Follow and message on Instagram"),
+    ("Facebook", "https://www.facebook.com/Ruvoria", "facebook", "Follow and message on Facebook"),
+    ("Pinterest", "https://www.pinterest.com/Ruvoria", "pinterest", "Follow and message on Pinterest"),
 ]
+EXT = 'target="_blank" rel="noopener noreferrer"'
 LEGAL = [
     ("privacy", "Privacy Policy", "privacy.html"),
     ("terms", "Terms of Service", "terms.html"),
@@ -60,6 +63,28 @@ def check_len(label, title, desc):
         raise SystemExit(f"{label}: title is {len(title)} chars, must be under 60")
     if not (120 <= len(desc) <= 154):
         raise SystemExit(f"{label}: description is {len(desc)} chars, want 120 to 154")
+
+
+_ICONS = {}
+
+
+def icon(name):
+    """Inline an official brand icon from assets/icons/<name>.svg, filled with currentColor."""
+    if name not in _ICONS:
+        with open(os.path.join(ROOT, "assets", "icons", name + ".svg"), encoding="utf-8") as fh:
+            d = re.search(r'<path d="([^"]+)"', fh.read()).group(1)
+        _ICONS[name] = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+                        f'<path fill="currentColor" d="{d}"/></svg>')
+    return _ICONS[name]
+
+
+def social_list(cls="social"):
+    """Icon plus label buttons for every channel (homepage and About page)."""
+    items = "".join(
+        f'<li><a href="{url}" {EXT} aria-label="Ruvoria on {label}">{icon(ic)}<span>{label}</span></a></li>'
+        for label, url, ic, _ in SOCIALS
+    )
+    return f'<ul class="{cls}">{items}</ul>'
 
 
 # ---------- shared parts ----------
@@ -115,17 +140,14 @@ def footer_html(depth):
     if "legal" in ENABLED:
         for _, label, href in LEGAL:
             legal.append(f'            <li><a href="{p}{href}">{label}</a></li>')
-    find = [f'            <li><a href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer">Etsy</a></li>']
-    for name, url in SOCIALS:
-        find.append(f'            <li><a href="{url}" target="_blank" rel="noopener noreferrer">{name}</a></li>')
     cols = [
-        f'        <div>\n          <img class="footer-logo" src="{p}assets/logo.svg" alt="Ruvoria logo" width="84" height="84" loading="lazy">\n          <div class="footer-brand">Ruvoria</div>\n          <p>Digital planners and coloring books, sold on Etsy.</p>\n        </div>'
+        f'        <div class="footer-about">\n          <img class="footer-logo" src="{p}assets/logo.svg" alt="Ruvoria logo" width="84" height="84" loading="lazy">\n'
+        '          <div class="footer-brand">Ruvoria</div>\n          <p>Digital planners and coloring books, sold on Etsy.</p>\n        </div>'
     ]
     if explore:
         cols.append('        <div>\n          <h2>Explore</h2>\n          <ul class="footer-links">\n' + "\n".join(explore) + "\n          </ul>\n        </div>")
     if legal:
         cols.append('        <div>\n          <h2>Legal</h2>\n          <ul class="footer-links">\n' + "\n".join(legal) + "\n          </ul>\n        </div>")
-    cols.append('        <div>\n          <h2>Find us</h2>\n          <ul class="footer-links">\n' + "\n".join(find) + "\n          </ul>\n        </div>")
     return (
         '  <footer class="site-footer">\n    <div class="wrap">\n      <div class="footer-grid">\n'
         + "\n".join(cols)
@@ -404,7 +426,6 @@ def build_about():
             f'            <a href="shop.html#{g["id"]}">See {e(g["name"])}</a>\n'
             '          </li>\n'
         )
-    socials = "".join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{n}</a></li>' for n, u in SOCIALS)
     body = (
         '    <section class="page-hero">\n      <div class="wrap">\n'
         f'        {crumbs(0, [("Home", "index.html"), ("About", None)])}\n'
@@ -428,7 +449,7 @@ def build_about():
         '    <section class="section" aria-labelledby="find-title">\n      <div class="wrap">\n'
         '        <div class="section-head"><h2 id="find-title">Find Ruvoria <span class="accent">online</span></h2>'
         '<p>New planners and coloring packs appear on these channels.</p></div>\n'
-        f'        <ul class="social">{socials}</ul>\n'
+        f'        {social_list()}\n'
         '      </div>\n    </section>'
     )
     trail = [("Home", ""), ("About", "about.html")]
@@ -440,9 +461,11 @@ def build_contact():
     desc = ("Reach Ruvoria through the Etsy shop, YouTube, TikTok, Instagram, Facebook or Pinterest. "
             "Questions about an order go through Etsy.")
     check_len("contact", title, desc)
-    tiles = f'<li><a class="tile" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer"><strong>Etsy shop</strong><span>Products and order questions</span></a></li>'
-    for name, url in SOCIALS:
-        tiles += f'<li><a class="tile" href="{url}" target="_blank" rel="noopener noreferrer"><strong>{name}</strong><span>Follow and message on {name}</span></a></li>'
+    tiles = "".join(
+        f'<li><a class="tile" href="{url}" {EXT}><span class="tile-ico">{icon(ic)}</span>'
+        f'<strong>{"Etsy shop" if label == "Etsy" else label}</strong><span>{line}</span></a></li>'
+        for label, url, ic, line in SOCIALS
+    )
     body = (
         '    <section class="page-hero">\n      <div class="wrap">\n'
         f'        {crumbs(0, [("Home", "index.html"), ("Contact", None)])}\n'
@@ -497,6 +520,10 @@ def patch_home():
                    lambda m: m.group(1) + block + m.group(2), t, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("index.html is missing the build:products markers")
+    t, n = re.subn(r"(<!-- build:social -->\n\s*).*?(\n\s*<!-- /build:social -->)",
+                   lambda m: m.group(1) + social_list() + m.group(2), t, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("index.html is missing the build:social markers")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(t)
 

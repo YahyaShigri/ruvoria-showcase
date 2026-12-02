@@ -156,14 +156,16 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 .faq details p { padding: 0 20px 20px; color: var(--muted); }
 
 /* Social */
+.ico { width: 20px; height: 20px; flex: none; display: block; }
 .social { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-.social a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px; background: var(--white); border: 1.5px solid var(--maroon); border-radius: var(--radius-sm); color: var(--maroon); font-weight: 600; text-decoration: none; transition: background-color .18s ease, color .18s ease; }
-.social a:hover { background: var(--marble-deep); color: var(--maroon); }
+.social a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 14px; background: rgba(255, 255, 255, .78); border: 1.5px solid rgba(121, 55, 73, .45); border-radius: var(--radius); color: var(--maroon); font-weight: 600; text-decoration: none; box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 8px 22px rgba(121, 55, 73, .08); transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .25s cubic-bezier(.2, .7, .2, 1); }
+.social a:hover { background: var(--white); border-color: var(--maroon); transform: translateY(-3px); box-shadow: 0 14px 28px rgba(121, 55, 73, .18); }
 
 /* Footer */
 .site-footer { color: var(--maroon); padding: 48px 0 28px; border-top: 1px solid rgba(121, 55, 73, .12); }
 .site-footer a { color: var(--maroon); }
-.footer-grid { display: grid; gap: 28px; }
+.footer-grid { display: grid; gap: 32px 24px; grid-template-columns: 1fr 1fr; }
+.footer-about { grid-column: 1 / -1; }
 .footer-logo { width: 84px; height: 84px; margin-bottom: 14px; }
 .footer-brand { font: 600 1.5rem/1 var(--font-head); }
 .site-footer p { margin-top: 10px; max-width: 30em; }
@@ -200,8 +202,9 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
   .section { padding: 80px 0; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
-  .footer-grid { grid-template-columns: 1.4fr repeat(3, 1fr); }
-  .social { grid-template-columns: repeat(5, 1fr); }
+  .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
+  .footer-about { grid-column: auto; }
+  .social { grid-template-columns: repeat(6, 1fr); }
 }
 
 /* ---- Inner pages ---- */
@@ -258,9 +261,11 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 .info-card { padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 .info-card h3 { font-size: 1.125rem; font-weight: 600; }
 .info-card p { margin: 8px 0 12px; color: var(--muted); }
-.tile { display: grid; gap: 4px; min-height: 84px; padding: 18px 20px; background: var(--white); border: 1.5px solid var(--maroon); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
-.tile strong { font-family: var(--font-head); font-weight: 600; color: var(--maroon); }
-.tile span { color: var(--muted); font-size: .9375rem; }
+.tile { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; min-height: 84px; padding: 18px 20px; background: var(--white); border: 1.5px solid var(--maroon); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
+.tile strong { grid-column: 2; font-family: var(--font-head); font-weight: 600; color: var(--maroon); align-self: end; }
+.tile > span:not(.tile-ico) { grid-column: 2; color: var(--muted); font-size: .9375rem; align-self: start; }
+.tile .tile-ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--marble); color: var(--maroon); }
+.tile .tile-ico .ico { width: 22px; height: 22px; }
 .tile:hover { background: var(--marble-deep); box-shadow: var(--shadow-lg); }
 .tile:hover strong, .tile:hover span { color: var(--maroon); }
 .prose > * { max-width: 720px; }

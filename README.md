@@ -26,6 +26,9 @@ python -I -m http.server 3000 --bind 127.0.0.1
 ```
 Then open http://127.0.0.1:3000/
 
+## Credits
+Social icons in `assets/icons/` are the official brand icons from Simple Icons (https://simpleicons.org), CC0. `tools/build.py` inlines them in maroon.
+
 ## Project rules
 See `rules.md` and `prd.md`. Brand: maroon `#793749`, pink `#F0ACBF`. Icons and the logo are SVG only. No em dashes.
 
