@@ -157,9 +157,11 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 
 /* Social */
 .ico { width: 20px; height: 20px; flex: none; display: block; }
-.social { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-.social a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 14px; background: rgba(255, 255, 255, .78); border: 1.5px solid rgba(121, 55, 73, .45); border-radius: var(--radius); color: var(--maroon); font-weight: 600; text-decoration: none; box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 8px 22px rgba(121, 55, 73, .08); transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .25s cubic-bezier(.2, .7, .2, 1); }
-.social a:hover { background: var(--white); border-color: var(--maroon); transform: translateY(-3px); box-shadow: 0 14px 28px rgba(121, 55, 73, .18); }
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 6px; }
+.social a { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; color: var(--maroon); transition: transform .25s cubic-bezier(.2, .7, .2, 1), color .2s ease; }
+.social a .ico { width: 32px; height: 32px; }
+.social a:hover { transform: translateY(-3px) scale(1.08); }
+.social a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; border-radius: 10px; }
 
 /* Footer */
 .site-footer { color: var(--maroon); padding: 48px 0 28px; border-top: 1px solid rgba(121, 55, 73, .12); }
@@ -184,7 +186,6 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 @media (min-width: 540px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
   .hero-actions { display: flex; flex-wrap: wrap; }
-  .social { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Desktop navigation from 864px up: the drawer becomes the inline nav. */
@@ -204,7 +205,6 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
   .steps { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
   .footer-about { grid-column: auto; }
-  .social { grid-template-columns: repeat(6, 1fr); }
 }
 
 /* ---- Inner pages ---- */
@@ -440,3 +440,4 @@ p { line-height: 1.7; }
 .gthumb:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; }
 @media (min-width: 864px) { .gthumbs { grid-auto-columns: 96px; } }
 @media (prefers-reduced-motion: reduce) { .gthumb { transition: none; } }
+@media (min-width: 864px) { .social { gap: 12px 20px; } }

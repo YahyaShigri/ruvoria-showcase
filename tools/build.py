@@ -81,7 +81,7 @@ def icon(name):
 def social_list(cls="social"):
     """Icon plus label buttons for every channel (homepage and About page)."""
     items = "".join(
-        f'<li><a href="{url}" {EXT} aria-label="Ruvoria on {label}">{icon(ic)}<span>{label}</span></a></li>'
+        f'<li><a href="{url}" {EXT} aria-label="Ruvoria on {label}">{icon(ic)}</a></li>'
         for label, url, ic, _ in SOCIALS
     )
     return f'<ul class="{cls}">{items}</ul>'
