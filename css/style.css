@@ -1,4 +1,4 @@
-﻿/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
+/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
 :root {
   --maroon: #793749;
   --pink: #F0ACBF;
@@ -48,7 +48,7 @@ p { margin: 0; }
 /* Buttons: one system. Same height, one line, primary = maroon fill, secondary = soft pink. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 0 24px;
+  min-height: 44px; padding: 0 20px;
   font: 600 .9375rem/1 var(--font-body); letter-spacing: .005em; white-space: nowrap;
   text-decoration: none; text-align: center;
   border: 1.5px solid transparent; border-radius: 12px;
@@ -195,7 +195,7 @@ p { margin: 0; }
   .drawer .btn { margin: 0 0 0 10px; }
   .hero { padding: 72px 0 80px; }
   .section { padding: 80px 0; }
-  .grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid { gap: 24px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
   .footer-about { grid-column: auto; }
@@ -277,23 +277,11 @@ p { margin: 0; }
 .tag { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px; font: 600 .75rem/1 var(--font-body); color: var(--maroon); background: rgba(255, 255, 255, .8); border: 1px solid rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(43, 43, 43, .12); }
 .flag { position: absolute; right: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--pink); color: var(--maroon); font: 600 .75rem/1 var(--font-body); box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 4px 12px rgba(121, 55, 73, .2); }
 
-/* HTML planners: app window, maroon glow edge */
-.card--html { border-top: 3px solid var(--maroon); box-shadow: 0 1px 2px rgba(43, 43, 43, .06), 0 10px 30px rgba(121, 55, 73, .10); }
-/* PDF planners: stacked paper, sharper corners, binder edge */
-.card--pdf { border-radius: var(--radius-sm); border-left: 4px solid var(--maroon); box-shadow: 0 0 0 1px var(--line), 7px 7px 0 -1px var(--white), 7px 7px 0 0 var(--line), 0 10px 24px rgba(43, 43, 43, .08); }
-.card--pdf .media { background: rgba(240, 172, 191, .25); }
-/* Coloring books: soft sticker, big radius, pink tint */
-.card--color { border-radius: 22px; border-color: rgba(240, 172, 191, .6); }
-.card--color .media { margin: 10px 10px 0; border-radius: 14px; background: var(--pink); }
-.card--color .card-body { background: linear-gradient(rgba(240, 172, 191, .14), rgba(240, 172, 191, 0)); }
-.card--color:hover { transform: translateY(-8px) rotate(-.6deg); }
-.card:hover { transform: translateY(-8px); box-shadow: 0 22px 46px rgba(121, 55, 73, .20), 0 4px 10px rgba(43, 43, 43, .08); }
+.card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px rgba(121, 55, 73, .18), 0 4px 10px rgba(43, 43, 43, .06); }
 
 /* Product page media */
 .product-media { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 28px 60px rgba(121, 55, 73, .26), 0 6px 16px rgba(43, 43, 43, .10); outline: 1px solid rgba(255, 255, 255, .6); outline-offset: -1px; }
 .product-media .media { aspect-ratio: 4 / 3; }
-.product-media.card--color { border-radius: 28px; }
-.product-media.card--pdf { border-radius: var(--radius-sm); }
 
 /* ================= Design layer: type, glass, gradients, motion ================= */
 :root { --pink-wash: rgba(240, 172, 191, .30); --maroon-wash: rgba(121, 55, 73, .07); --glass: rgba(255, 255, 255, .66); --glass-edge: rgba(255, 255, 255, .78); }
@@ -343,9 +331,9 @@ p { line-height: 1.7; }
 .info-card:hover, .steps li:hover { transform: translateY(-5px); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 22px 44px rgba(121, 55, 73, .18); }
 
 /* buttons: smooth and a little glow */
-.btn { transition-timing-function: cubic-bezier(.2, .7, .2, 1); transition-duration: .25s; }
+.btn { transition-timing-function: cubic-bezier(.2, .7, .2, 1); transition-duration: .25s; will-change: transform; }
 .btn:hover { transform: translateY(-3px); }
-.btn:active { transform: translateY(0); }
+.btn:active { transform: translateY(0); box-shadow: none; }
 .btn-primary:hover, .btn-etsy:hover { box-shadow: 0 12px 26px rgba(121, 55, 73, .32); }
 .btn-secondary:hover, .btn-pink:hover { box-shadow: 0 10px 22px rgba(121, 55, 73, .20); }
 
@@ -503,3 +491,45 @@ html.lb-open { overflow: hidden; }
 .section-head--center p { margin-left: auto; margin-right: auto; }
 #faq .faq { max-width: 860px; margin: 0 auto; }
 #follow .social { justify-content: center; }
+
+/* Uniform cards */
+.card { border-radius: 16px; border: 1px solid var(--line); background: var(--white); box-shadow: 0 1px 2px rgba(43, 43, 43, .05), 0 10px 28px rgba(121, 55, 73, .08); transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+.card .media { aspect-ratio: 4 / 3; margin: 0; border-radius: 0; background: var(--marble); }
+.card-body { padding: 18px 18px 20px; gap: 10px; }
+.card-body h4 { line-height: 1.3; }
+.card-body p { line-height: 1.6; }
+.product-media { border-radius: 20px; }
+
+/* Mobile hero: collage sits behind the text with a soft white scrim */
+@media (max-width: 863px) {
+  .hero { padding: 28px 0 32px; }
+  .hero-grid { display: block; }
+  .hero-copy { position: relative; z-index: 2; }
+  .hero-art { position: absolute; inset: 0; z-index: 0; max-width: none; margin: 0; pointer-events: none; overflow: hidden; }
+  .hero-stage { position: absolute; right: -14%; top: 14px; width: 74%; max-width: 420px; opacity: .9; }
+  .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .9) 48%, rgba(255, 255, 255, .62) 100%); }
+  .hero-art .chip { display: none; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .hero-stats { margin-top: 22px; }
+}
+@media (min-width: 600px) and (max-width: 863px) { .hero-stage { width: 56%; right: -6%; } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.card .btn { padding: 0 16px; }
+/* Hero headline: two lines max on desktop */
+@media (min-width: 864px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .hero h1 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
+}
+
+/* Page tops: breadcrumb and eyebrow get room to breathe */
+.page-hero .crumbs { margin-bottom: 18px; }
+.product-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.product-meta .flag { position: static; box-shadow: none; }
+
+/* Shop: group chips stay on one row on phones, category heads stack */
+@media (max-width: 539px) {
+  .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .chips .btn { padding: 0 8px; font-size: .8125rem; min-height: 40px; }
+  .category-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+.product-meta .eyebrow { margin: 0; }

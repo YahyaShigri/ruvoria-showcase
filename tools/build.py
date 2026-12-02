@@ -224,7 +224,7 @@ def buy_button(prod, extra_class=""):
         return (f'<a class="{cls}" href="{prod["etsy"]}" target="_blank" rel="noopener noreferrer" '
                 f'aria-label="Buy {e(prod["name"])} on Etsy">Buy on Etsy</a>')
     return (f'<a class="{cls}" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer" '
-            f'aria-label="See {e(prod["name"])} in the Ruvoria Etsy shop">See it in the shop</a>')
+            f'aria-label="See {e(prod["name"])} in the Ruvoria Etsy shop">View on Etsy</a>')
 
 
 GROUP_CLASS = {"html-planners": "html", "pdf-planners": "pdf", "coloring-books": "color"}
@@ -269,14 +269,17 @@ def gallery_html(prod, depth):
         f'<div class="gallery" data-gallery>'
         f'<figure class="product-media card--{GROUP_CLASS[prod["group"]]}"><div class="media">'
         f'<img data-gallery-main src="{base}{first["full"]}" alt="{e(first["alt"])}" width="{first["w"]}" height="{first["h"]}" loading="eager" fetchpriority="high">'
-        f'<span class="tag">{GROUP_ICON[prod["group"]]}{TAGS[prod["group"]]}</span>{flag}</div></figure>'
+        f'</div></figure>'
         f'<div class="gthumbs" role="group" aria-label="Product images">{thumbs}</div></div>')
+
+
+NEW_FLAG = '<span class="flag">New</span>'
 
 
 def media_html(prod, depth, eager=False):
     flag = '<span class="flag">New</span>' if prod["slug"] in NEW_SLUGS else ""
     return (f'<div class="media">{image_html(prod, depth, eager)}'
-            f'<span class="tag">{GROUP_ICON[prod["group"]]}{TAGS[prod["group"]]}</span>{flag}</div>')
+            f'</div>')
 
 
 def product_href(prod, depth):
@@ -429,7 +432,7 @@ def build_product(prod):
         '    <section class="product" aria-labelledby="product-title">\n      <div class="wrap product-grid">\n'
         f'        {gallery_html(prod, 1)}\n'
         '        <div class="product-info">\n'
-        f'          <span class="eyebrow">{e(g["name"])}</span>\n'
+        f'          <div class="product-meta"><span class="eyebrow">{e(g["name"])}</span>{NEW_FLAG if prod["slug"] in NEW_SLUGS else ""}</div>\n'
         f'          <h1 id="product-title">{name}</h1>\n'
         f'          <p class="answer">{e(prod["answer"])}</p>\n'
         f'          <div class="hero-actions">{buy_button(prod)}<a class="btn btn-secondary" href="../shop.html">Back to the shop</a></div>\n'
