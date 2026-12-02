@@ -533,3 +533,14 @@ html.lb-open { overflow: hidden; }
   .category-head { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 .product-meta .eyebrow { margin: 0; }
+/* Social icons on phones: all six in one evenly spaced row */
+@media (max-width: 539px) {
+  .social { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; justify-items: center; }
+  .social a { width: 100%; max-width: 56px; height: 48px; }
+  .social a .ico { width: 26px; height: 26px; }
+}
+.footer-home { display: inline-block; border-radius: 50%; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.footer-home:hover { transform: scale(1.05); }
+.footer-home:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+.footer-home .footer-logo { display: block; margin-bottom: 0; }
+.footer-home + .footer-brand { margin-top: 14px; }

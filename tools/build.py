@@ -116,7 +116,7 @@ def header_html(depth, current=None):
     return (
         '  <header class="site-header">\n'
         '    <div class="wrap header-bar">\n'
-        f'      <a class="brand" href="{p}index.html" aria-label="Ruvoria, home">\n'
+        f'      <a class="brand" href="/" aria-label="Ruvoria, home">\n'
         f'        <img src="{p}assets/logo.svg" alt="" aria-hidden="true" width="40" height="40">\n'
         '        Ruvoria\n'
         '      </a>\n'
@@ -141,7 +141,7 @@ def footer_html(depth):
         for _, label, href in LEGAL:
             legal.append(f'            <li><a href="{p}{href}">{label}</a></li>')
     cols = [
-        f'        <div class="footer-about">\n          <img class="footer-logo" src="{p}assets/logo.svg" alt="Ruvoria logo" width="84" height="84" loading="lazy">\n'
+        f'        <div class="footer-about">\n          <a class="footer-home" href="/" aria-label="Ruvoria, go to the homepage"><img class="footer-logo" src="{p}assets/logo.svg" alt="" width="84" height="84" loading="lazy"></a>\n'
         '          <div class="footer-brand">Ruvoria</div>\n          <p>Digital planners and coloring books, sold on Etsy.</p>\n        </div>'
     ]
     if explore:
@@ -368,7 +368,7 @@ def build_shop():
         )
     body = (
         '    <section class="page-hero">\n      <div class="wrap">\n'
-        f'        {crumbs(0, [("Home", "index.html"), ("Shop", None)])}\n'
+        f'        {crumbs(0, [("Home", "/"), ("Shop", None)])}\n'
         '        <span class="eyebrow">The collection</span>\n        <h1>Shop planners and <span class="accent">coloring books</span></h1>\n'
         f'        <p class="answer">{e(answer)}</p>\n'
         f'        <div class="chips">{chips}</div>\n'
@@ -427,7 +427,7 @@ def build_product(prod):
         )
     body = (
         '    <div class="wrap page-top">\n'
-        f'      {crumbs(1, [("Home", "../index.html"), ("Shop", "../shop.html"), (prod["name"], None)])}\n'
+        f'      {crumbs(1, [("Home", "/"), ("Shop", "../shop.html"), (prod["name"], None)])}\n'
         '    </div>\n\n'
         '    <section class="product" aria-labelledby="product-title">\n      <div class="wrap product-grid">\n'
         f'        {gallery_html(prod, 1)}\n'
@@ -471,7 +471,7 @@ def build_about():
         )
     body = (
         '    <section class="page-hero">\n      <div class="wrap">\n'
-        f'        {crumbs(0, [("Home", "index.html"), ("About", None)])}\n'
+        f'        {crumbs(0, [("Home", "/"), ("About", None)])}\n'
         '        <span class="eyebrow">The shop</span>\n        <h1>About <span class="accent">Ruvoria</span></h1>\n'
         '        <p class="answer">Ruvoria is an Etsy shop that makes digital planners and coloring books. '
         'This website shows the collection and sends you to Etsy to buy.</p>\n'
@@ -510,7 +510,7 @@ def build_contact():
     )
     body = (
         '    <section class="page-hero">\n      <div class="wrap">\n'
-        f'        {crumbs(0, [("Home", "index.html"), ("Contact", None)])}\n'
+        f'        {crumbs(0, [("Home", "/"), ("Contact", None)])}\n'
         '        <span class="eyebrow">Get in touch</span>\n        <h1>Contact <span class="accent">Ruvoria</span></h1>\n'
         '        <p class="answer">You can reach Ruvoria through the Etsy shop or on any channel below. '
         'Purchases happen on Etsy, so questions about an order go through your Etsy account.</p>\n'
@@ -534,7 +534,7 @@ def build_legal():
         check_len(key, title, desc)
         body = (
             '    <section class="page-hero">\n      <div class="wrap">\n'
-            f'        {crumbs(0, [("Home", "index.html"), (label, None)])}\n'
+            f'        {crumbs(0, [("Home", "/"), (label, None)])}\n'
             '        <span class="eyebrow">Legal</span>\n'
             f'        <h1>{e(label.rpartition(" ")[0])} <span class="accent">{e(label.rpartition(" ")[2])}</span></h1>\n'
             '      </div>\n    </section>\n\n'
@@ -543,7 +543,7 @@ def build_legal():
             '          <strong>Content Pending</strong>\n'
             f'          <p>The text of the {e(label)} is Pending. It will be added before the website goes live.</p>\n'
             '        </div>\n'
-            '        <p><a class="btn btn-secondary" href="index.html">Back to the homepage</a></p>\n'
+            '        <p><a class="btn btn-secondary" href="/">Back to the homepage</a></p>\n'
             '      </div>\n    </section>'
         )
         trail = [("Home", ""), (label, href)]
