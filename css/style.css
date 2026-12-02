@@ -481,3 +481,9 @@ html.lb-open { overflow: hidden; }
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   input, textarea { -webkit-user-select: text; user-select: text; }
 }
+
+/* Hero floating labels */
+.chip { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px 9px 11px; border-radius: 999px; font: 600 .8125rem/1 var(--font-body); color: var(--maroon); background: var(--glass); border: 1px solid var(--glass-edge); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 26px rgba(121, 55, 73, .18); animation: pop 1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, .7s); }
+.chip .gi { width: 17px; height: 17px; }
+.chip-1 { --d: .75s; left: 0; top: 2%; }
+.chip-2 { --d: .9s; right: 0; top: 36%; }
