@@ -4,9 +4,11 @@
 Ruvoria is an Etsy shop selling digital planners and coloring books. The website is a showcase first. It shows the products and sends buyers to Etsy to purchase. No on-site checkout at first. Built with vibe coding, not WordPress. Static, no database.
 
 ## 2. Scope of this build
-Homepage only, built and previewed locally. The domain is Pending (Ruvoria.com not checked), so nothing goes live yet.
+All pages are built and previewed locally. The domain is Pending (Ruvoria.com not checked), so nothing is live yet.
 
-Later pages: Shop / Products, About, Contact / Support, Legal (Privacy, Terms, Refund), product pages at /product/..., blog at /blog/.
+Pages: Home (index.html), Shop (shop.html), 13 product pages (product/<name>.html), About (about.html), Contact (contact.html), and Privacy, Terms and Refund (privacy.html, terms.html, refund.html). The three legal pages are placeholders marked "Content Pending" and are noindex.
+
+Later: blog at /blog/, contact form (Formspree), legal text, prices, domain and hosting.
 
 ## 3. User stories
 - As a buyer, I want to see all Ruvoria products in one place so that I can pick the one I need.
@@ -20,7 +22,7 @@ Later pages: Shop / Products, About, Contact / Support, Legal (Privacy, Terms, R
 - At 390px: menu closed by default, hamburger opens a drawer from the left, shade closes it, page behind does not scroll.
 - Checks pass: check_html, check_mobile, check_seo, validate_data (run_all.py returns PASS).
 - No console errors at 390px, 864px, and 1280px.
-- No prices on the page until confirmed on Etsy.
+- No prices on any page until confirmed on Etsy.
 
 ## 5. Design
 Maroon #793749, pink #F0ACBF, white or off-white background, dark charcoal text, Inter body, Poppins headings, radii 8px and 12px. See rules.md.
