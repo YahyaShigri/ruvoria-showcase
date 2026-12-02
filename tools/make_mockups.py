@@ -82,12 +82,15 @@ def badge(x, y, text, w=116):
 
 
 # ---------- scenes ----------
+MARBLE, MARBLE_DEEP = "#F9CBC6", "#E4C1B5"  # pale pink marble from the owner's photo
+
+
 def scene_html(body):
-    dots = "".join(circ(100 + i * 160, 90 + (i % 2) * 400, 130, fill=PINK, op=0.16) for i in range(5))
-    grid = "".join(f'<path d="M{x} 0V600" stroke="{WHITE}" stroke-opacity="0.07"/>' for x in range(0, 800, 40))
-    grid += "".join(f'<path d="M0 {y}H800" stroke="{WHITE}" stroke-opacity="0.07"/>' for y in range(0, 600, 40))
-    return (f'<rect width="800" height="600" fill="{MAROON}"/>{dots}{grid}'
-            f'<rect width="800" height="600" fill="url(#vig)"/>{body}')
+    blobs = circ(120, 100, 170, fill=MARBLE_DEEP, op=0.5) + circ(700, 520, 200, fill=WHITE, op=0.35) + circ(740, 90, 120, fill=MARBLE_DEEP, op=0.4)
+    veins = (f'<path d="M-20 140C180 60 260 220 460 150S720 40 840 120" fill="none" stroke="{MARBLE_DEEP}" stroke-width="3" opacity="0.9"/>'
+             f'<path d="M-20 470C140 400 300 540 470 470S700 380 840 450" fill="none" stroke="{MARBLE_DEEP}" stroke-width="2.5" opacity="0.8"/>'
+             f'<path d="M260 -20C300 120 220 220 300 340S260 520 330 620" fill="none" stroke="{WHITE}" stroke-width="3" opacity="0.7"/>')
+    return f'<rect width="800" height="600" fill="{MARBLE}"/>{blobs}{veins}{body}'
 
 
 def scene_pdf(body):

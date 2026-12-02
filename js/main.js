@@ -64,6 +64,32 @@
     }, { passive: true });
   }
 
+  // Gentle scroll reveal. Skipped when the visitor prefers reduced motion.
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll(".section-head, .category-head, .card, .steps li, .info-card, .tile, .faq details, .social li, .glance, .two-col > div, .notice, .cta > *, .table-wrap, .chips, .footer-grid > div, .stat");
+  if ("IntersectionObserver" in window && !reduce) {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add("in");
+        ro.unobserve(el);
+        el.addEventListener("transitionend", function done(ev) {
+          if (ev.target !== el || ev.propertyName !== "opacity") return;
+          el.classList.remove("reveal", "in");
+          el.style.removeProperty("--rd");
+          el.removeEventListener("transitionend", done);
+        });
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    Array.prototype.forEach.call(targets, function (el, i) {
+      var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty("--rd", ((sib % 4) * 0.07).toFixed(2) + "s");
+      el.classList.add("reveal");
+      ro.observe(el);
+    });
+  }
+
   // Owner preview panel for pending choices. Only shown with ?preview=1.
   if (/[?&]preview=1/.test(window.location.search)) {
     var root = document.documentElement;

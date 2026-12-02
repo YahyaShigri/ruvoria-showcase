@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -106,17 +107,30 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="eyebrow">Etsy shop for planners and coloring books</span>
-          <h1 id="hero-title">Digital planners and coloring books from Ruvoria</h1>
+          <h1 id="hero-title">Digital planners and coloring books from <span class="accent">Ruvoria</span></h1>
           <p class="answer">Ruvoria is an Etsy shop for digital planners and coloring books. Choose from HTML planner apps, PDF budget planners and printable coloring packs, then buy on Etsy.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#shop">Browse the collection</a>
             <a class="btn btn-secondary" href="https://www.etsy.com/shop/Ruvoria" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
           </div>
+          <ul class="hero-stats">
+            <li class="stat"><strong>13</strong><span>products</span></li>
+            <li class="stat"><strong>3</strong><span>groups</span></li>
+            <li class="stat"><strong>Etsy</strong><span>checkout</span></li>
+          </ul>
         </div>
         <div class="hero-art">
-          <img src="assets/hero-collage.svg" width="560" height="520" alt="A maroon and pink planner page with checkboxes in front of a coloring page with outlined shapes">
+          <div class="hero-stage">
+            <div class="hp hp-paper"><img src="assets/hero/paper-budget.svg" width="380" height="520" alt="Sample mockup of a biweekly budget planner PDF page"></div>
+            <div class="hp hp-tablet"><img src="assets/hero/tablet-daily.svg" width="640" height="500" alt="Sample mockup of a daily planner app on a tablet"></div>
+            <div class="hp hp-dino"><img src="assets/hero/paper-dino.svg" width="410" height="530" alt="Sample mockup of a dinosaur coloring page"></div>
+            <div class="hp hp-phone"><img src="assets/hero/phone-habit.svg" width="330" height="600" alt="Sample mockup of a habit tracker app on a phone"></div>
+            <span class="chip chip-1"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/></svg>HTML apps</span>
+            <span class="chip chip-2"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>PDF planners</span>
+            <span class="chip chip-3"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg>Coloring books</span>
+          </div>
         </div>
       </div>
     </section>
@@ -124,7 +138,8 @@
     <section id="shop" class="section" aria-labelledby="shop-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="shop-title">The collection</h2>
+          <span class="eyebrow">Shop</span>
+          <h2 id="shop-title">The <span class="accent">collection</span></h2>
           <p>Thirteen products in three groups. Every button opens the product on Etsy, where checkout happens.</p>
         </div>
 
@@ -257,7 +272,8 @@
     <section id="how" class="section band" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="how-title">How buying works</h2>
+          <span class="eyebrow">Buying</span>
+          <h2 id="how-title">How buying <span class="accent">works</span></h2>
           <p>This website is the showcase. Etsy handles the checkout.</p>
         </div>
         <ol class="steps">
@@ -271,7 +287,8 @@
     <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="faq-title">Questions</h2>
+          <span class="eyebrow">Help</span>
+          <h2 id="faq-title">Common <span class="accent">questions</span></h2>
         </div>
         <div class="faq">
           <details>
@@ -293,7 +310,8 @@
     <section id="follow" class="section band" aria-labelledby="follow-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="follow-title">Follow Ruvoria</h2>
+          <span class="eyebrow">Social</span>
+          <h2 id="follow-title">Follow <span class="accent">Ruvoria</span></h2>
           <p>New planners and coloring packs appear on these channels.</p>
         </div>
         <ul class="social">
