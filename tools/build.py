@@ -304,6 +304,24 @@ def card_html(prod, depth, indent="            "):
     )
 
 
+# Homepage shows one featured product per group (the first group member if a slug is missing).
+FEATURED = {"html-planners": "daily-planner-html", "pdf-planners": "biweekly-budget-planner-pdf",
+            "coloring-books": "dinosaur-coloring-pages-50"}
+
+
+def featured_block(depth, indent="        "):
+    picks = []
+    for g in GROUPS:
+        members = [p for p in PRODUCTS if p["group"] == g["id"]]
+        want = FEATURED.get(g["id"])
+        pick = next((p for p in members if p["slug"] == want), members[0] if members else None)
+        if pick:
+            picks.append(pick)
+    cards = "\n".join(card_html(p, depth, indent + "  ") for p in picks)
+    return (f'{indent}<div class="grid">\n{cards}\n{indent}</div>\n'
+            f'{indent}<div class="section-cta"><a class="btn btn-primary" href="{pre(depth)}shop.html">View all products</a></div>')
+
+
 def group_products(gid):
     return [p for p in PRODUCTS if p["group"] == gid]
 
@@ -482,8 +500,7 @@ def build_contact():
             "Questions about an order go through Etsy.")
     check_len("contact", title, desc)
     tiles = "".join(
-        f'<li><a class="tile" href="{url}" {EXT}><span class="tile-ico">{icon(ic)}</span>'
-        f'<strong>{"Etsy shop" if label == "Etsy" else label}</strong><span>{line}</span></a></li>'
+        f'<li><a href="{url}" {EXT}>{icon(ic)}<span>{"Etsy shop" if label == "Etsy" else label}</span></a></li>'
         for label, url, ic, line in SOCIALS
     )
     body = (
@@ -495,7 +512,7 @@ def build_contact():
         '      </div>\n    </section>\n\n'
         '    <section class="section section-tight" aria-labelledby="where-title">\n      <div class="wrap">\n'
         '        <div class="section-head"><h2 id="where-title">Where to <span class="accent">find Ruvoria</span></h2></div>\n'
-        f'        <ul class="tiles">{tiles}</ul>\n'
+        f'        <ul class="find">{tiles}</ul>\n'
         '      </div>\n    </section>\n'
         '    <!-- Contact form: Pending. Formspree form ID not set yet (see .env.example FORMSPREE_FORM_ID). -->'
     )
@@ -535,7 +552,7 @@ def patch_home():
         t = fh.read()
     t = re.sub(r'<nav id="drawer".*?</nav>', lambda m: drawer_html(0), t, count=1, flags=re.S)
     t = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer_html(0).lstrip(), t, count=1, flags=re.S)
-    block = groups_block(0, "h3", with_ids=False)
+    block = featured_block(0)
     t, n = re.subn(r"(<!-- build:products -->\n).*?(\n\s*<!-- /build:products -->)",
                    lambda m: m.group(1) + block + m.group(2), t, count=1, flags=re.S)
     if n != 1:

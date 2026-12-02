@@ -249,24 +249,17 @@ p { margin: 0; }
 .glance dd { margin: 0; color: var(--muted); }
 
 /* About, Contact, Legal */
-.info-grid, .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.info-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .info-card { padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 .info-card h3 { font-size: 1.125rem; font-weight: 600; }
 .info-card p { margin: 8px 0 12px; color: var(--muted); }
-.tile { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; min-height: 84px; padding: 18px 20px; background: var(--white); border: 1.5px solid var(--maroon); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
-.tile strong { grid-column: 2; font-family: var(--font-head); font-weight: 600; color: var(--maroon); align-self: end; }
-.tile > span:not(.tile-ico) { grid-column: 2; color: var(--muted); font-size: .9375rem; align-self: start; }
-.tile .tile-ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--marble); color: var(--maroon); }
-.tile .tile-ico .ico { width: 22px; height: 22px; }
-.tile:hover { background: var(--marble-deep); box-shadow: var(--shadow-lg); }
-.tile:hover strong, .tile:hover span { color: var(--maroon); }
 .prose > * { max-width: 720px; }
 .notice { padding: 20px 22px; margin-bottom: 24px; background: var(--white); border: 1.5px solid var(--maroon); border-radius: var(--radius); }
 .notice strong { display: inline-block; margin-bottom: 6px; padding: 3px 10px; background: var(--pink); border-radius: 999px; font-size: .8125rem; }
 .notice p { color: var(--muted); }
 
 @media (min-width: 540px) {
-  .info-grid, .tiles { grid-template-columns: repeat(2, 1fr); }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 864px) {
   .page-hero { padding: 40px 0 32px; }
@@ -274,7 +267,7 @@ p { margin: 0; }
   .product-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
   .two-col { grid-template-columns: 1fr 1fr; gap: 56px; }
   .info-grid { grid-template-columns: repeat(3, 1fr); }
-  .tiles { grid-template-columns: repeat(3, 1fr); }
+
 }
 /* ---- Product media and group card styles ---- */
 .gi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -345,14 +338,13 @@ p { line-height: 1.7; }
     var(--marble); }
 
 /* glass panels */
-.steps li, .info-card, .tile, .faq details, .notice, .glance, .stat, .table-wrap {
+.steps li, .info-card, .faq details, .notice, .glance, .stat, .table-wrap {
   background: var(--glass); border: 1px solid var(--glass-edge);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 14px 34px rgba(121, 55, 73, .10); }
-.tile { border: 1.5px solid rgba(121, 55, 73, .55); }
 .faq details { transition: box-shadow .25s ease, transform .25s ease; }
 .faq details:hover, .faq details[open] { box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 18px 40px rgba(121, 55, 73, .16); }
-.info-card, .tile, .steps li { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, background-color .2s ease; }
+.info-card, .steps li { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, background-color .2s ease; }
 .info-card:hover, .steps li:hover { transform: translateY(-5px); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 22px 44px rgba(121, 55, 73, .18); }
 
 /* buttons: smooth and a little glow */
@@ -487,3 +479,15 @@ html.lb-open { overflow: hidden; }
 .chip .gi { width: 17px; height: 17px; }
 .chip-1 { --d: .75s; left: 0; top: 2%; }
 .chip-2 { --d: .9s; right: 0; top: 36%; }
+.section-cta { margin-top: 32px; display: flex; justify-content: center; }
+
+/* Where to find Ruvoria: plain icon + name links, no boxes */
+.find { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.find a { display: flex; align-items: center; gap: 12px; min-height: 52px; color: var(--maroon); font: 600 1.0625rem/1.2 var(--font-head); text-decoration: none; }
+.find .ico { width: 28px; height: 28px; flex: none; }
+.find a span { border-bottom: 2px solid transparent; transition: border-color .2s ease; }
+.find a:hover span, .find a:focus-visible span { border-color: var(--pink); }
+.find a:hover .ico { transform: translateY(-2px); }
+.find .ico { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+@media (min-width: 864px) { .find { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; } }
+
