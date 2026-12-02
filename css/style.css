@@ -1,4 +1,4 @@
-/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
+﻿/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
 :root {
   --maroon: #793749;
   --pink: #F0ACBF;
@@ -106,7 +106,7 @@ p { margin: 0; }
 
 /* Hero */
 .hero { padding: 40px 0 48px; }
-.hero-grid { display: block; }
+.hero-grid { display: grid; gap: 36px; align-items: center; }
 .hero-copy { max-width: 46rem; }
 .eyebrow { display: inline-block; padding: 6px 12px; background: var(--pink); color: var(--ink); font-size: .8125rem; font-weight: 600; letter-spacing: .02em; border-radius: 999px; margin-bottom: 18px; }
 .hero h1 { font-size: clamp(2rem, 7vw, 3.25rem); font-weight: 600; letter-spacing: -.02em; }
@@ -461,3 +461,23 @@ html.lb-open { overflow: hidden; }
   .lb-btn { width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .lb { animation: none; } .lb-img { transition: none; } }
+
+/* Hero visual: real listing mockups arranged as a collage */
+.hero-art { width: 100%; max-width: 600px; margin: 0 auto; }
+.hero-stage { position: relative; width: 100%; aspect-ratio: 1 / .92; }
+.hp { position: absolute; transform: rotate(var(--r, 0deg)); animation: pop .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, .2s); }
+.hp img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: 4px solid var(--white); box-shadow: 0 22px 40px rgba(121, 55, 73, .26), 0 4px 10px rgba(43, 43, 43, .08); animation: float 8s ease-in-out infinite; animation-delay: var(--f, 0s); }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) rotate(var(--r, 0deg)) scale(.95); } to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)) scale(1); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hp-main { --r: -3deg; --d: .15s; --f: 0s; left: 0; top: 7%; width: 70%; z-index: 2; }
+.hp-pdf { --r: 5deg; --d: .3s; --f: -2s; left: 56%; top: 0; width: 42%; z-index: 1; }
+.hp-dino { --r: 4deg; --d: .45s; --f: -4s; left: 56%; top: 52%; width: 44%; z-index: 3; }
+.hp-phone { --r: -5deg; --d: .6s; --f: -6s; left: 4%; top: 56%; width: 42%; z-index: 4; }
+@media (min-width: 864px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; } }
+
+/* Touch screens: tapping UI text should not select it or flash a highlight */
+@media (pointer: coarse) {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+}
