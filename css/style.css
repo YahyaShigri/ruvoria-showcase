@@ -132,22 +132,6 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 /* Product card */
 .card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow .2s ease, transform .2s ease; }
 .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-.cover { position: relative; aspect-ratio: 5 / 4; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-.cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.cover > * { position: relative; z-index: 1; }
-.cover-maroon { background: var(--maroon); color: var(--white); }
-.cover-pink { background: var(--pink); color: var(--ink); }
-.cover-tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .03em; background: var(--white); color: var(--maroon); }
-.cover-title { font: 600 1.625rem/1.1 var(--font-head); letter-spacing: -.01em; max-width: 8em; }
-/* planner lines */
-.motif-lines::after { background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(255, 255, 255, .22) 27px 28px); }
-.cover-pink.motif-lines::after { background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(43, 43, 43, .14) 27px 28px); }
-/* budget columns */
-.motif-cols::after { background-image: repeating-linear-gradient(to right, transparent 0 39px, rgba(255, 255, 255, .22) 39px 40px), repeating-linear-gradient(to bottom, transparent 0 27px, rgba(255, 255, 255, .16) 27px 28px); }
-.cover-pink.motif-cols::after { background-image: repeating-linear-gradient(to right, transparent 0 39px, rgba(43, 43, 43, .14) 39px 40px), repeating-linear-gradient(to bottom, transparent 0 27px, rgba(43, 43, 43, .10) 27px 28px); }
-/* coloring outlines */
-.motif-doodle::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='3'%3E%3Ccircle cx='112' cy='56' r='9'/%3E%3Ccircle cx='134' cy='56' r='13'/%3E%3Ccircle cx='123' cy='75' r='13'/%3E%3Ccircle cx='101' cy='75' r='13'/%3E%3Ccircle cx='90' cy='56' r='13'/%3E%3Ccircle cx='101' cy='37' r='13'/%3E%3Ccircle cx='123' cy='37' r='13'/%3E%3Cpath d='M112 88v52M112 118c-10-10-22-10-30-4M112 128c10-10 22-10 30-4'/%3E%3C/svg%3E") right -6px top 8px / 64% auto no-repeat; }
-.cover-pink.motif-doodle::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23793749' stroke-opacity='.55' stroke-width='3'%3E%3Ccircle cx='112' cy='56' r='9'/%3E%3Ccircle cx='134' cy='56' r='13'/%3E%3Ccircle cx='123' cy='75' r='13'/%3E%3Ccircle cx='101' cy='75' r='13'/%3E%3Ccircle cx='90' cy='56' r='13'/%3E%3Ccircle cx='101' cy='37' r='13'/%3E%3Ccircle cx='123' cy='37' r='13'/%3E%3Cpath d='M112 88v52M112 118c-10-10-22-10-30-4M112 128c10-10 22-10 30-4'/%3E%3C/svg%3E"); }
 .card-body { display: flex; flex-direction: column; gap: 10px; padding: 18px; flex: 1; }
 .card-body h4 { font-size: 1.0625rem; font-weight: 600; }
 .card-body p { color: var(--muted); font-size: .9375rem; flex: 1; }
@@ -252,8 +236,6 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 /* Product page */
 .product { padding: 16px 0 24px; }
 .product-grid { display: grid; gap: 28px; align-items: center; }
-.cover-lg { border-radius: var(--radius); box-shadow: var(--shadow-lg); aspect-ratio: 5 / 4; padding: 24px; }
-.cover-lg .cover-title { font-size: clamp(1.75rem, 6vw, 2.5rem); }
 .product-info .eyebrow { margin-bottom: 14px; }
 .product-info h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 600; letter-spacing: -.02em; }
 .product-info .answer { margin-top: 14px; color: var(--muted); font-size: 1.0625rem; }
@@ -296,6 +278,32 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
   .info-grid { grid-template-columns: repeat(3, 1fr); }
   .tiles { grid-template-columns: repeat(3, 1fr); }
 }
+/* ---- Product media and group card styles ---- */
+.gi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--maroon); }
+.media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .media img, .product-media:hover .media img { transform: scale(1.06); }
+.tag { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px; font: 600 .75rem/1 var(--font-body); color: var(--maroon); background: rgba(255, 255, 255, .8); border: 1px solid rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(43, 43, 43, .12); }
+.flag { position: absolute; right: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--maroon); color: var(--white); font: 600 .75rem/1 var(--font-body); box-shadow: 0 0 0 3px rgba(240, 172, 191, .65); }
+
+/* HTML planners: app window, maroon glow edge */
+.card--html { border-top: 3px solid var(--maroon); box-shadow: 0 1px 2px rgba(43, 43, 43, .06), 0 10px 30px rgba(121, 55, 73, .10); }
+/* PDF planners: stacked paper, sharper corners, binder edge */
+.card--pdf { border-radius: var(--radius-sm); border-left: 4px solid var(--maroon); box-shadow: 0 0 0 1px var(--line), 7px 7px 0 -1px var(--white), 7px 7px 0 0 var(--line), 0 10px 24px rgba(43, 43, 43, .08); }
+.card--pdf .media { background: rgba(240, 172, 191, .25); }
+/* Coloring books: soft sticker, big radius, pink tint */
+.card--color { border-radius: 22px; border-color: rgba(240, 172, 191, .6); }
+.card--color .media { margin: 10px 10px 0; border-radius: 14px; background: var(--pink); }
+.card--color .card-body { background: linear-gradient(rgba(240, 172, 191, .14), rgba(240, 172, 191, 0)); }
+.card--color:hover { transform: translateY(-8px) rotate(-.6deg); }
+.card:hover { transform: translateY(-8px); box-shadow: 0 22px 46px rgba(121, 55, 73, .20), 0 4px 10px rgba(43, 43, 43, .08); }
+
+/* Product page media */
+.product-media { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 28px 60px rgba(121, 55, 73, .26), 0 6px 16px rgba(43, 43, 43, .10); outline: 1px solid rgba(255, 255, 255, .6); outline-offset: -1px; }
+.product-media .media { aspect-ratio: 4 / 3; }
+.product-media.card--color { border-radius: 28px; }
+.product-media.card--pdf { border-radius: var(--radius-sm); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

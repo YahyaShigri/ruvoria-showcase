@@ -204,11 +204,26 @@ def buy_button(prod, extra_class=""):
             f'aria-label="See {e(prod["name"])} in the Ruvoria Etsy shop">See it in the shop</a>')
 
 
-def cover_html(prod, large=False):
-    c = prod["cover"]
-    size = " cover-lg" if large else ""
-    return (f'<div class="cover cover-{c["color"]} motif-{c["motif"]}{size}" aria-hidden="true">'
-            f'<span class="cover-tag">{TAGS[prod["group"]]}</span><span class="cover-title">{e(c["title"])}</span></div>')
+GROUP_CLASS = {"html-planners": "html", "pdf-planners": "pdf", "coloring-books": "color"}
+# Live since 30 Nov 2026 (Fresh Start) and 1 Dec 2026 (Debt Payoff), from the owner's record.
+NEW_SLUGS = {"fresh-start-habit-tracker", "debt-payoff-tracker"}
+GROUP_ICON = {
+    "html-planners": '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/></svg>',
+    "pdf-planners": '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>',
+    "coloring-books": '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg>',
+}
+
+
+def image_html(prod, depth, eager=False):
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img src="{pre(depth)}assets/mockups/{prod["slug"]}.svg" '
+            f'alt="Sample mockup of {e(prod["name"])}" width="800" height="600" {load}>')
+
+
+def media_html(prod, depth, eager=False):
+    flag = '<span class="flag">New</span>' if prod["slug"] in NEW_SLUGS else ""
+    return (f'<div class="media">{image_html(prod, depth, eager)}'
+            f'<span class="tag">{GROUP_ICON[prod["group"]]}{TAGS[prod["group"]]}</span>{flag}</div>')
 
 
 def product_href(prod, depth):
@@ -226,8 +241,8 @@ def card_html(prod, depth, indent="            "):
     actions.append(buy_button(prod))
     i = indent
     return (
-        f'{i}<article class="card"{pending}>\n'
-        f'{i}  {cover_html(prod)}\n'
+        f'{i}<article class="card card--{GROUP_CLASS[prod["group"]]}"{pending}>\n'
+        f'{i}  {media_html(prod, depth)}\n'
         f'{i}  <div class="card-body">\n'
         f'{i}    <h4>{title}</h4>\n'
         f'{i}    <p>{e(prod["card"])}</p>\n'
@@ -347,7 +362,7 @@ def build_product(prod):
         f'      {crumbs(1, [("Home", "../index.html"), ("Shop", "../shop.html"), (prod["name"], None)])}\n'
         '    </div>\n\n'
         '    <section class="product" aria-labelledby="product-title">\n      <div class="wrap product-grid">\n'
-        f'        {cover_html(prod, large=True)}\n'
+        f'        <figure class="product-media card--{GROUP_CLASS[prod["group"]]}">{media_html(prod, 1, eager=True)}</figure>\n'
         '        <div class="product-info">\n'
         f'          <span class="eyebrow">{e(g["name"])}</span>\n'
         f'          <h1 id="product-title">{name}</h1>\n'
