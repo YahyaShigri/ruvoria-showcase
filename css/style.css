@@ -1,4 +1,4 @@
-﻿/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
+/* Ruvoria showcase. Tokens come from rules.md. Only maroon and pink are brand shades. */
 :root {
   --maroon: #793749;
   --pink: #F0ACBF;
@@ -428,29 +428,36 @@ p { line-height: 1.7; }
 @media (hover: hover) and (min-width: 864px) { .g-arrow { opacity: 0; } .media:hover .g-arrow, .g-arrow:focus-visible { opacity: 1; } }
 
 html.lb-open { overflow: hidden; }
-.lb { position: fixed; inset: 0; z-index: 1000; background: rgba(48, 20, 29, .97); display: flex; touch-action: none; overscroll-behavior: contain; animation: lbin .2s ease both; }
+/* Fully opaque, full-viewport overlay. Rows: top bar, then arrows + stage. */
+.lb { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh; z-index: 2000; background: #30141d; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; grid-template-rows: 64px minmax(0, 1fr); touch-action: none; overscroll-behavior: contain; animation: lbin .2s ease both; }
 .lb[hidden] { display: none; }
 @keyframes lbin { from { opacity: 0; } to { opacity: 1; } }
-.lb-stage { flex: 1; min-width: 0; display: grid; place-items: center; overflow: hidden; padding: 64px 12px 24px; }
-.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; background: var(--white); user-select: none; -webkit-user-drag: none; transition: transform .22s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
-.lb-img.is-zoomed { cursor: grab; }
-.lb-img.is-drag { cursor: grabbing; transition: none; }
-.lb-bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; pointer-events: none; }
-.lb-bar > * { pointer-events: auto; }
+.lb-bar { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-bottom: 1px solid rgba(255, 255, 255, .10); }
 .lb-count { color: var(--white); font: 600 .9375rem/1 var(--font-body); padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); }
 .lb-tools { display: flex; gap: 8px; }
+.lb-stage { grid-column: 2; grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 16px 0; }
+.lb-stage.is-zoomed { cursor: grab; }
+.lb-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; background: var(--white); user-select: none; -webkit-user-drag: none; transition: transform .22s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.lb-img.is-drag { transition: none; }
+.lb-stage:active.is-zoomed { cursor: grabbing; }
 .lb-btn { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--maroon); cursor: pointer; transition: background-color .2s, transform .2s, opacity .2s; }
 .lb-btn:hover:not(:disabled) { background: var(--pink); }
 .lb-btn:disabled { opacity: .4; cursor: default; }
 .lb-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
-.lb-arrow { position: absolute; top: 50%; margin-top: -22px; }
-.lb-prev { left: 10px; }
-.lb-next { right: 10px; }
+.lb-arrow { grid-row: 2; align-self: center; }
+.lb-prev { grid-column: 1; justify-self: center; }
+.lb-next { grid-column: 3; justify-self: center; }
+/* Phones: arrows move to a bottom row so nothing covers the image */
+@media (max-width: 639px) {
+  .lb { grid-template-columns: 1fr 1fr; grid-template-rows: 56px minmax(0, 1fr) 68px; }
+  .lb-bar { padding: 0 12px; }
+  .lb-stage { grid-column: 1 / -1; padding: 10px 0; }
+  .lb-arrow { grid-row: 3; align-self: center; }
+  .lb-prev { grid-column: 1; justify-self: start; margin-left: 16px; }
+  .lb-next { grid-column: 2; justify-self: end; margin-right: 16px; }
+}
 @media (min-width: 864px) {
-  .lb-stage { padding: 72px 96px 32px; }
-  .lb-prev { left: 24px; }
-  .lb-next { right: 24px; }
+  .lb { grid-template-columns: 96px minmax(0, 1fr) 96px; grid-template-rows: 72px minmax(0, 1fr); }
   .lb-btn { width: 48px; height: 48px; }
-  .lb-arrow { margin-top: -24px; }
 }
 @media (prefers-reduced-motion: reduce) { .lb { animation: none; } .lb-img { transition: none; } }

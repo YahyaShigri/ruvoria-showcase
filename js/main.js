@@ -199,6 +199,8 @@
   });
 
   // ----- lightbox -----
+  // Layout: top bar (counter, zoom, close), then side arrows + stage. The image is
+  // contained inside the stage, so controls never sit on top of it.
   function build() {
     lb = document.createElement("div");
     lb.className = "lb";
@@ -227,7 +229,7 @@
     bar.appendChild(tools);
     var p = button("lb-btn lb-arrow lb-prev", "Previous image", "prev");
     var nx = button("lb-btn lb-arrow lb-next", "Next image", "next");
-    lb.appendChild(lbStage); lb.appendChild(bar); lb.appendChild(p); lb.appendChild(nx);
+    lb.appendChild(bar); lb.appendChild(p); lb.appendChild(lbStage); lb.appendChild(nx);
     document.body.appendChild(lb);
 
     closeBtn.addEventListener("click", close);
@@ -236,41 +238,68 @@
     zoomInBtn.addEventListener("click", function () { step(1); });
     zoomOutBtn.addEventListener("click", function () { step(-1); });
     lbStage.addEventListener("click", function (e) { if (e.target === lbStage && !moved) close(); });
-    lbStage.addEventListener("dblclick", function () { setScale(scale > 1 ? 1 : 2.75); });
+
+    // Wheel: pan when zoomed (scroll up/down/left/right); Ctrl+wheel or pinch-on-trackpad zooms.
     lbStage.addEventListener("wheel", function (e) {
       e.preventDefault();
-      setScale(scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2));
+      if (e.ctrlKey || e.metaKey) { setScale(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); return; }
+      if (scale > 1) { tx -= e.deltaX; ty -= e.deltaY; apply(); }
     }, { passive: false });
 
-    // drag to pan when zoomed
-    var drag = null;
-    lbImg.addEventListener("pointerdown", function (e) {
-      if (scale <= 1) return;
-      drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+    // Pointer drag pans when zoomed (mouse and touch). Two fingers pinch to zoom.
+    var pts = {}, drag = null, pinch = null, lastTap = 0;
+    function count() { return Object.keys(pts).length; }
+    function dist() {
+      var k = Object.keys(pts);
+      return Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y);
+    }
+    lbStage.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest("button")) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      lbStage.setPointerCapture(e.pointerId);
       moved = false;
-      lbImg.setPointerCapture(e.pointerId);
-      lbImg.classList.add("is-drag");
+      if (count() === 2) { pinch = { d: dist(), s: scale }; drag = null; }
+      else if (scale > 1) { drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; lbImg.classList.add("is-drag"); }
     });
-    lbImg.addEventListener("pointermove", function (e) {
+    lbStage.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch && count() === 2) { moved = true; setScale(pinch.s * dist() / pinch.d); return; }
       if (!drag) return;
       if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 3) moved = true;
       tx = drag.tx + e.clientX - drag.x;
       ty = drag.ty + e.clientY - drag.y;
       apply();
     });
-    function endDrag() {
-      drag = null;
-      lbImg.classList.remove("is-drag");
+    function endPtr(e) {
+      var wasTap = !moved && pts[e.pointerId] && count() === 1 && e.type === "pointerup";
+      delete pts[e.pointerId];
+      pinch = null;
+      if (count() === 0) { drag = null; lbImg.classList.remove("is-drag"); }
+      else if (count() === 1 && scale > 1) {
+        var k = Object.keys(pts)[0];
+        drag = { x: pts[k].x, y: pts[k].y, tx: tx, ty: ty };
+      }
+      if (wasTap && e.target === lbImg) {
+        var now = Date.now();
+        if (now - lastTap < 320) { setScale(scale > 1 ? 1 : 2.5); lastTap = 0; } else lastTap = now;
+      }
       setTimeout(function () { moved = false; }, 0);
     }
-    lbImg.addEventListener("pointerup", endDrag);
-    lbImg.addEventListener("pointercancel", endDrag);
+    lbStage.addEventListener("pointerup", endPtr);
+    lbStage.addEventListener("pointercancel", endPtr);
+    lbStage.addEventListener("dblclick", function (e) { if (e.pointerType !== "touch") setScale(scale > 1 ? 1 : 2.5); });
 
+    // Swipe left/right changes image only when not zoomed.
     swipe(lbStage, function () { if (scale === 1) show(cur + 1); }, function () { if (scale === 1) show(cur - 1); });
+
     lb.addEventListener("keydown", function (e) {
+      var pan = 60;
       if (e.key === "Escape") { e.preventDefault(); close(); }
-      else if (e.key === "ArrowLeft") show(cur - 1);
-      else if (e.key === "ArrowRight") show(cur + 1);
+      else if (e.key === "ArrowLeft") { if (scale > 1) { tx += pan; apply(); } else show(cur - 1); }
+      else if (e.key === "ArrowRight") { if (scale > 1) { tx -= pan; apply(); } else show(cur + 1); }
+      else if (e.key === "ArrowUp" && scale > 1) { e.preventDefault(); ty += pan; apply(); }
+      else if (e.key === "ArrowDown" && scale > 1) { e.preventDefault(); ty -= pan; apply(); }
       else if (e.key === "+" || e.key === "=") step(1);
       else if (e.key === "-") step(-1);
       else if (e.key === "Tab") {
@@ -280,14 +309,19 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
+    window.addEventListener("resize", function () { if (!lb.hidden) apply(); });
   }
+  // Keep every part of the zoomed image reachable: the image may move only as far as
+  // its scaled size exceeds the stage (centred when it is smaller than the stage).
   function apply() {
-    var maxX = Math.max(0, (scale - 1) * lbImg.clientWidth / 2);
-    var maxY = Math.max(0, (scale - 1) * lbImg.clientHeight / 2);
+    var w = lbImg.offsetWidth * scale, h = lbImg.offsetHeight * scale;
+    var maxX = Math.max(0, (w - lbStage.clientWidth) / 2);
+    var maxY = Math.max(0, (h - lbStage.clientHeight) / 2);
     tx = Math.min(maxX, Math.max(-maxX, tx));
     ty = Math.min(maxY, Math.max(-maxY, ty));
     lbImg.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
     lbImg.classList.toggle("is-zoomed", scale > 1);
+    lbStage.classList.toggle("is-zoomed", scale > 1);
     zoomOutBtn.disabled = scale <= 1;
     zoomInBtn.disabled = scale >= STEPS[STEPS.length - 1];
   }
@@ -304,6 +338,7 @@
   }
   function lbShow() {
     var d = data(cur);
+    lbImg.onload = apply;
     lbImg.src = d.src; lbImg.alt = d.alt;
     lbCount.textContent = (cur + 1) + " / " + n;
     scale = 1; tx = 0; ty = 0;
