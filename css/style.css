@@ -278,7 +278,7 @@ html[data-btn="b"] .btn-etsy:hover { background: var(--maroon); border-color: va
 .tile span { color: var(--muted); font-size: .9375rem; }
 .tile:hover { background: var(--maroon); box-shadow: var(--shadow-lg); }
 .tile:hover strong, .tile:hover span { color: var(--white); }
-.prose { max-width: 720px; }
+.prose > * { max-width: 720px; }
 .notice { padding: 20px 22px; margin-bottom: 24px; background: var(--white); border: 1.5px solid var(--maroon); border-radius: var(--radius); }
 .notice strong { display: inline-block; margin-bottom: 6px; padding: 3px 10px; background: var(--pink); border-radius: 999px; font-size: .8125rem; }
 .notice p { color: var(--muted); }
