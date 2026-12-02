@@ -60,6 +60,8 @@ p { margin: 0; }
 .btn-primary:hover, .btn-etsy:hover { background: #622d3c; color: var(--white); }
 .btn-secondary { background: #fbe4ea; color: var(--maroon); border-color: var(--pink); }
 .btn-secondary:hover { background: var(--pink); color: var(--maroon); }
+.btn-pink { background: var(--pink); color: var(--maroon); box-shadow: 0 1px 2px rgba(121, 55, 73, .18); }
+.btn-pink:hover { background: #f6c9d6; color: var(--maroon); }
 
 /* Header */
 .site-header {
@@ -354,10 +356,11 @@ p { line-height: 1.7; }
 .info-card:hover, .steps li:hover { transform: translateY(-5px); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 22px 44px rgba(121, 55, 73, .18); }
 
 /* buttons: smooth and a little glow */
-.btn:hover { transform: translateY(-2px); }
+.btn { transition-timing-function: cubic-bezier(.2, .7, .2, 1); transition-duration: .25s; }
+.btn:hover { transform: translateY(-3px); }
 .btn:active { transform: translateY(0); }
 .btn-primary:hover, .btn-etsy:hover { box-shadow: 0 12px 26px rgba(121, 55, 73, .32); }
-.btn-secondary:hover { box-shadow: 0 8px 18px rgba(121, 55, 73, .16); }
+.btn-secondary:hover, .btn-pink:hover { box-shadow: 0 10px 22px rgba(121, 55, 73, .20); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 40px 0 56px; }

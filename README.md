@@ -6,8 +6,8 @@ Status: all pages built, previewed locally. Domain and hosting are Pending. Not 
 
 ## Pages
 - `index.html` Home
-- `shop.html` Shop, 13 products in three groups
-- `product/<name>.html` one page per product (13)
+- `shop.html` Shop, all products grouped by type
+- `product/<name>.html` one page per product
 - `about.html`, `contact.html`
 - `privacy.html`, `terms.html`, `refund.html` (placeholders, content Pending, noindex)
 

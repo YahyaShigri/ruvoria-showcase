@@ -106,7 +106,7 @@ def drawer_html(depth, current=None):
         '          <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>\n'
         '        </div>\n'
         f'{nav_links(depth, current)}\n'
-        f'        <a class="btn btn-primary" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer">Visit Etsy shop</a>\n'
+        f'        <a class="btn btn-pink" href="{ETSY_SHOP}" target="_blank" rel="noopener noreferrer">Visit Etsy shop</a>\n'
         '      </nav>'
     )
 
@@ -324,20 +324,13 @@ def groups_block(depth, heading_tag="h3", with_ids=False, indent="        "):
     return "\n\n".join(out)
 
 
-def counts():
-    return {g["id"]: len(group_products(g["id"])) for g in GROUPS}
-
-
 # ---------- pages ----------
 def build_shop():
-    c = counts()
-    n = len(PRODUCTS)
     title = "Shop Digital Planners and Coloring Books | Ruvoria"
-    desc = (f"Browse all {n} Ruvoria products: HTML planners, PDF budget planners and printable coloring books. "
-            "Every purchase happens on Etsy.")
+    desc = ("Browse Ruvoria digital planners and coloring books: HTML planners, PDF budget planners and "
+            "printable coloring packs. Every purchase happens on Etsy.")
     check_len("shop", title, desc)
-    answer = (f"Ruvoria has {n} products in three groups: {c['html-planners']} HTML planners, "
-              f"{c['pdf-planners']} PDF planners, and {c['coloring-books']} coloring books. Every purchase happens on Etsy.")
+    answer = "Digital planners and coloring books, sold on Etsy. Every purchase happens on Etsy."
     chips = "".join(f'<a class="btn btn-secondary" href="#{g["id"]}">{e(g["name"])}</a>' for g in GROUPS)
     groups = ""
     for g in GROUPS:
@@ -440,18 +433,16 @@ def build_product(prod):
 
 
 def build_about():
-    c = counts()
     title = "About Ruvoria | Planners and Coloring Books on Etsy"
     desc = ("Ruvoria is an Etsy shop for digital planners and coloring books. Learn what the shop makes, "
             "how buying works, and where to find Ruvoria online.")
     check_len("about", title, desc)
     cards = ""
     for g in GROUPS:
-        n = c[g["id"]]
         cards += (
             '          <li class="info-card">\n'
             f'            <h3>{e(g["name"])}</h3>\n'
-            f'            <p>{n} products. {e(g["blurb"])}.</p>\n'
+            f'            <p>{e(g["blurb"])}.</p>\n'
             f'            <a href="shop.html#{g["id"]}">See {e(g["name"])}</a>\n'
             '          </li>\n'
         )
@@ -464,7 +455,7 @@ def build_about():
         '      </div>\n    </section>\n\n'
         '    <section class="section section-tight" aria-labelledby="make-title">\n      <div class="wrap">\n'
         '        <div class="section-head"><h2 id="make-title">What Ruvoria <span class="accent">makes</span></h2>'
-        '<p>Three groups of products, all sold on Etsy.</p></div>\n'
+        '<p>Digital planners and coloring books, all sold on Etsy.</p></div>\n'
         f'        <ul class="info-grid">\n{cards}        </ul>\n'
         '      </div>\n    </section>\n\n'
         '    <section class="section band" aria-labelledby="buy-title">\n      <div class="wrap">\n'
