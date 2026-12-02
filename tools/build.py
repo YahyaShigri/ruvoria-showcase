@@ -288,10 +288,9 @@ def card_html(prod, depth, indent="            "):
     pending = ' data-link-status="pending"' if not prod["etsy"] else ""
     name = e(prod["name"])
     title = f'<a class="card-link" href="{product_href(prod, depth)}">{name}</a>' if with_details else name
-    actions = []
+    actions = [buy_button(prod)]
     if with_details:
         actions.append(f'<a class="btn btn-secondary" href="{product_href(prod, depth)}" aria-label="View details for {name}">View details</a>')
-    actions.append(buy_button(prod))
     i = indent
     return (
         f'{i}<article class="card card--{GROUP_CLASS[prod["group"]]}"{pending}>\n'
