@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Ruvoria logo</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#F0ACBF" stop-opacity="0.65"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0ACBF"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#F0ACBF"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#F0ACBF" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#F0ACBF"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0ACBF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#F0ACBF" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="250" cy="250" r="244" fill="url(#bg)" stroke="url(#ring)" stroke-width="8"/>
+  <circle cx="250" cy="250" r="226" fill="none" stroke="#F0ACBF" stroke-width="2" stroke-opacity="0.9"/>
+
+  <!-- leaves, top left -->
+  <g transform="translate(92 214) rotate(-58)">
+    <path d="M0 0C26-34 76-48 116-36C104-2 52 22 0 0Z" fill="url(#leaf)"/>
+    <path d="M6 0C40-8 78-20 108-34" fill="none" stroke="#F0ACBF" stroke-width="2" stroke-opacity="0.9"/>
+  </g>
+  <g transform="translate(86 262) rotate(-28)">
+    <path d="M0 0C26-30 70-40 104-30C94 2 46 22 0 0Z" fill="url(#leaf)" fill-opacity="0.8"/>
+    <path d="M6 0C38-6 70-16 98-28" fill="none" stroke="#F0ACBF" stroke-width="2" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- leaves, bottom right -->
+  <g transform="translate(404 424) rotate(-152)">
+    <path d="M0 0C26-34 76-48 116-36C104-2 52 22 0 0Z" fill="url(#leaf)"/>
+    <path d="M6 0C40-8 78-20 108-34" fill="none" stroke="#F0ACBF" stroke-width="2" stroke-opacity="0.9"/>
+  </g>
+  <g transform="translate(330 452) rotate(-178)">
+    <path d="M0 0C26-30 70-40 104-30C94 2 46 22 0 0Z" fill="url(#leaf)" fill-opacity="0.8"/>
+  </g>
+
+  <!-- R -->
+  <g fill="#793749" fill-rule="evenodd">
+    <path d="M150 98H262C322 98 350 128 350 168C350 206 326 232 290 240L336 296C346 306 358 306 372 304V314H312C304 314 298 310 292 302L246 244H224V302H262V312H150V302H188V108H150ZM224 124V216H256C292 216 312 200 312 170C312 142 292 124 258 124Z"/>
+  </g>
+
+  <!-- ribbon across the R -->
+  <path d="M112 270C186 216 250 284 328 228C360 206 392 190 420 196C392 236 346 268 300 282C236 302 170 262 112 270Z" fill="url(#ribbon)" stroke="#F0ACBF" stroke-width="2"/>
+  <path d="M150 262C206 240 252 290 318 246" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.85" stroke-linecap="round"/>
+
+  <!-- sparkle -->
+  <path d="M388 112Q392 138 418 142Q392 146 388 172Q384 146 358 142Q384 138 388 112Z" fill="#F0ACBF" stroke="#F0ACBF" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- wordmark: system serif font, fixed width -->
+  <text x="250" y="392" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#793749" textLength="300" lengthAdjust="spacingAndGlyphs">RUVORIA</text>
+
+  <!-- divider with small sparkle -->
+  <path d="M128 424H232M268 424H372" stroke="#F0ACBF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M250 410Q252 422 264 424Q252 426 250 438Q248 426 236 424Q248 422 250 410Z" fill="#F0ACBF"/>
+</svg>

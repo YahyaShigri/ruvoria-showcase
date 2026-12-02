@@ -92,7 +92,7 @@ def header_html(depth, current=None):
         '  <header class="site-header">\n'
         '    <div class="wrap header-bar">\n'
         f'      <a class="brand" href="{p}index.html" aria-label="Ruvoria, home">\n'
-        f'        <img src="{p}favicon.svg" alt="" aria-hidden="true" width="32" height="32">\n'
+        f'        <img src="{p}assets/logo.svg" alt="" aria-hidden="true" width="40" height="40">\n'
         '        Ruvoria\n'
         '      </a>\n'
         '      <button class="hamburger" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">\n'
@@ -119,7 +119,7 @@ def footer_html(depth):
     for name, url in SOCIALS:
         find.append(f'            <li><a href="{url}" target="_blank" rel="noopener noreferrer">{name}</a></li>')
     cols = [
-        '        <div>\n          <div class="footer-brand">Ruvoria</div>\n          <p>Digital planners and coloring books, sold on Etsy.</p>\n        </div>'
+        f'        <div>\n          <img class="footer-logo" src="{p}assets/logo.svg" alt="Ruvoria logo" width="84" height="84" loading="lazy">\n          <div class="footer-brand">Ruvoria</div>\n          <p>Digital planners and coloring books, sold on Etsy.</p>\n        </div>'
     ]
     if explore:
         cols.append('        <div>\n          <h2>Explore</h2>\n          <ul class="footer-links">\n' + "\n".join(explore) + "\n          </ul>\n        </div>")
